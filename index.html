@@ -6,28 +6,35 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Wien 2027" />
-  <meta name="theme-color" content="#0b1120" />
-  <title>Wien-Marathon 2027 – Intervals.icu Live Dashboard</title>
+  <meta name="theme-color" content="#080d1a" />
+  <title>Wien-Marathon 2027 – Formkurve &amp; Trainings-Dashboard</title>
 
-  <!-- Inline-SVG Apple Touch Icon für den iPhone Home-Bildschirm -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='106' cy='46' r='12' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M78 142l14-42 22 14v28'/%3E%3Cpath d='M52 104l26-18 14-28-24-6-14 18'/%3E%3Cpath d='M104 68l20 14 20-8'/%3E%3C/g%3E%3C/svg%3E" />
+  <!-- Browser-Favicon (Blauer Verlauf #0ea5e9 -> #1d4ed8 mit weißem Läufer) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg transform='translate(30,30) scale(5)' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='14.5' cy='4.8' r='2.1' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M13.2 8.2 L10.6 13.5 L6.2 15.8'/%3E%3Cpath d='M10.6 13.5 L14.8 15.8 L13.8 20.5'/%3E%3Cpath d='M7.2 10.8 L10.4 8.6 L13.2 8.2 L15.8 10.6 L18.5 9.8'/%3E%3C/g%3E%3C/svg%3E" />
+
+  <!-- Statisches SVG-Fallback für iPhone Home-Bildschirm (wird beim Laden durch 180x180 PNG ersetzt) -->
+  <link id="apple-touch-icon-link" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' rx='40' fill='url(%23g)'/%3E%3Cg transform='translate(30,30) scale(5)' fill='none' stroke='%23ffffff' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='14.5' cy='4.8' r='2.1' fill='%23ffffff' stroke='none'/%3E%3Cpath d='M13.2 8.2 L10.6 13.5 L6.2 15.8'/%3E%3Cpath d='M10.6 13.5 L14.8 15.8 L13.8 20.5'/%3E%3Cpath d='M7.2 10.8 L10.4 8.6 L13.2 8.2 L15.8 10.6 L18.5 9.8'/%3E%3C/g%3E%3C/svg%3E" />
 
   <style>
     :root {
-      --bg: #0b1120;
-      --card: #111827;
-      --card-elev: #1e293b;
-      --border: #1e293b;
-      --border-strong: #334155;
+      --bg: #080d1a;
+      --card: #11192e;
+      --card-soft: #0c1324;
+      --border: #1d2942;
+      --border-strong: #2e4063;
       --text: #f8fafc;
       --text-muted: #94a3b8;
       --text-dim: #64748b;
-      --cyan: #38bdf8;
-      --cyan-bg: rgba(56, 189, 248, 0.14);
-      --emerald: #10b981;
-      --emerald-bg: rgba(16, 185, 129, 0.14);
+      --blue: #38bdf8;
+      --blue-bg: rgba(56, 189, 248, 0.14);
+      --magenta: #d946ef;
+      --magenta-bg: rgba(217, 70, 239, 0.15);
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
       --amber: #f59e0b;
-      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-bg: rgba(245, 158, 11, 0.15);
+      --purple: #a78bfa;
+      --purple-bg: rgba(167, 139, 250, 0.15);
       --rose: #f43f5e;
       --rose-bg: rgba(244, 63, 94, 0.15);
       --radius: 18px;
@@ -50,17 +57,16 @@
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui, sans-serif;
       line-height: 1.45;
       -webkit-font-smoothing: antialiased;
-      -webkit-overflow-scrolling: touch;
       overflow-x: hidden;
       min-height: 100vh;
     }
 
-    /* Header mit iOS Safe-Area-Top */
+    /* Sticky Header mit iOS Safe-Area */
     .app-header {
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(11, 17, 32, 0.9);
+      background: rgba(8, 13, 26, 0.92);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid var(--border);
@@ -68,8 +74,14 @@
     }
 
     .header-inner {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .header-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -84,25 +96,26 @@
     }
 
     .brand-icon {
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 11px;
-      background: linear-gradient(135deg, var(--cyan), #2563eb);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 14px rgba(56, 189, 248, 0.35);
+      box-shadow: 0 4px 14px rgba(14, 165, 233, 0.38);
+      overflow: hidden;
     }
 
     .brand-title {
       margin: 0;
-      font-size: 1rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
     }
 
     .brand-sub {
@@ -111,61 +124,43 @@
       margin-top: 1px;
     }
 
-    .header-actions {
+    .header-badges {
       display: flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
+      flex-wrap: wrap;
     }
 
-    .status-badge {
+    /* Badges */
+    .badge {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      padding: 5px 10px;
+      padding: 4px 9px;
       border-radius: 999px;
-      font-size: 0.71rem;
+      font-size: 0.7rem;
       font-weight: 700;
-      border: 1px solid rgba(245, 158, 11, 0.38);
-      background: var(--amber-bg);
-      color: var(--amber);
+      border: 1px solid transparent;
       white-space: nowrap;
-      cursor: pointer;
     }
-    .status-badge.live {
-      border-color: rgba(16, 185, 129, 0.42);
-      background: var(--emerald-bg);
-      color: var(--emerald);
-    }
-    .status-badge.err {
-      border-color: rgba(244, 63, 94, 0.42);
-      background: var(--rose-bg);
-      color: var(--rose);
-    }
+    .badge-blue { background: var(--blue-bg); color: var(--blue); border-color: rgba(56, 189, 248, 0.35); }
+    .badge-magenta { background: var(--magenta-bg); color: var(--magenta); border-color: rgba(217, 70, 239, 0.35); }
+    .badge-green { background: var(--green-bg); color: var(--green); border-color: rgba(34, 197, 94, 0.35); }
+    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.35); }
+    .badge-purple { background: var(--purple-bg); color: var(--purple); border-color: rgba(167, 139, 250, 0.35); }
+    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
+    .badge-muted { background: rgba(148, 163, 184, 0.12); color: var(--text-muted); border-color: var(--border-strong); }
 
-    .refresh-btn {
+    .status-pill {
       appearance: none;
-      border: 1px solid var(--border-strong);
-      background: var(--card);
-      color: var(--text);
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.05rem;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      transition: transform 0.14s ease;
     }
-    .refresh-btn:active { transform: scale(0.93); }
-    .refresh-btn:hover { border-color: var(--cyan); }
-    .spin { display: inline-block; animation: spin 0.85s linear infinite; }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .status-pill:active { transform: scale(0.96); }
 
-    /* Main Layout */
+    /* Main Container */
     main {
-      max-width: 980px;
+      max-width: 960px;
       margin: 0 auto;
       padding: 14px 14px calc(92px + var(--safe-bottom));
     }
@@ -188,10 +183,10 @@
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 16px;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
     }
     .card-soft {
-      background: rgba(30, 41, 59, 0.45);
+      background: var(--card-soft);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 12px;
@@ -211,8 +206,10 @@
     .grid { display: grid; gap: 12px; }
     .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .grid-resp-2 { grid-template-columns: 1fr; }
     @media (min-width: 720px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
       .grid-resp-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
@@ -223,22 +220,12 @@
       gap: 10px;
       flex-wrap: wrap;
     }
-
-    .badge {
-      display: inline-flex;
+    .flex-row {
+      display: flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.71rem;
-      font-weight: 700;
-      border: 1px solid transparent;
-      white-space: nowrap;
+      gap: 8px;
+      flex-wrap: wrap;
     }
-    .badge-cyan { background: var(--cyan-bg); color: var(--cyan); border-color: rgba(56, 189, 248, 0.3); }
-    .badge-emerald { background: var(--emerald-bg); color: var(--emerald); border-color: rgba(16, 185, 129, 0.3); }
-    .badge-amber { background: var(--amber-bg); color: var(--amber); border-color: rgba(245, 158, 11, 0.3); }
-    .badge-rose { background: var(--rose-bg); color: var(--rose); border-color: rgba(244, 63, 94, 0.35); }
 
     .kpi-label {
       font-size: 0.68rem;
@@ -248,24 +235,24 @@
       font-weight: 700;
     }
     .kpi-val {
-      font-size: 1.42rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: -0.02em;
       margin-top: 3px;
     }
     .kpi-sub {
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
-    /* Buttons & Inputs (min 44px touch targets) */
+    /* Buttons & Inputs */
     .btn {
       appearance: none;
       border: 1px solid var(--border-strong);
-      background: var(--card-elev);
+      background: #1a2540;
       color: var(--text);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       padding: 10px 14px;
       min-height: 44px;
@@ -275,31 +262,74 @@
       align-items: center;
       justify-content: center;
       gap: 7px;
-      transition: transform 0.14s ease, opacity 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary {
-      background: linear-gradient(135deg, var(--cyan), #2563eb);
+      background: linear-gradient(135deg, var(--blue), #2563eb);
       border-color: transparent;
       color: #fff;
       box-shadow: 0 4px 14px rgba(56, 189, 248, 0.3);
-    }
-    .btn-emerald {
-      background: var(--emerald);
-      border-color: transparent;
-      color: #022c22;
     }
     .btn-danger {
       background: var(--rose-bg);
       border-color: rgba(244, 63, 94, 0.4);
       color: var(--rose);
     }
-    .btn-sm {
-      min-height: 36px;
-      padding: 6px 12px;
-      font-size: 0.76rem;
-      border-radius: 10px;
+    .btn-sm { min-height: 36px; padding: 6px 11px; font-size: 0.75rem; border-radius: 10px; }
+    .btn-xs { min-height: 32px; padding: 4px 9px; font-size: 0.71rem; border-radius: 8px; }
+
+    /* Segmented Pills & Legend Chips */
+    .pill-group {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 3px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      gap: 3px;
     }
+    .pill-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      min-height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .pill-btn.active {
+      background: var(--blue);
+      color: #041322;
+    }
+
+    .chip-btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--text-muted);
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      min-height: 34px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+      opacity: 0.48;
+    }
+    .chip-btn.active {
+      opacity: 1;
+      color: var(--text);
+    }
+    .chip-btn.active[data-series="ctl"] { border-color: rgba(56, 189, 248, 0.6); background: var(--blue-bg); }
+    .chip-btn.active[data-series="atl"] { border-color: rgba(217, 70, 239, 0.6); background: var(--magenta-bg); }
+    .chip-btn.active[data-series="tsb"] { border-color: rgba(34, 197, 94, 0.6); background: var(--green-bg); }
 
     label.fl {
       display: block;
@@ -308,182 +338,257 @@
       color: var(--text-muted);
       margin-bottom: 5px;
     }
-    input[type="text"], input[type="password"], input[type="number"], input[type="date"], select {
+    input[type="text"], input[type="password"], input[type="number"], select {
       width: 100%;
       min-height: 44px;
-      background: #0f172a;
+      background: var(--card-soft);
       border: 1px solid var(--border-strong);
       border-radius: 11px;
       padding: 9px 12px;
       color: var(--text);
-      font-size: 16px; /* Verhindert iOS Safari Auto-Zoom */
+      font-size: 16px;
       font-family: inherit;
       outline: none;
     }
-    input:focus, select:focus { border-color: var(--cyan); }
+    input:focus, select:focus { border-color: var(--blue); }
 
-    .input-pw-wrap {
-      position: relative;
-      display: flex;
-      align-items: center;
-    }
+    .input-pw-wrap { position: relative; display: flex; align-items: center; }
     .input-pw-wrap input { padding-right: 84px; }
-    .pw-toggle {
-      position: absolute;
-      right: 6px;
-      min-height: 32px;
-      padding: 4px 10px;
-      font-size: 0.72rem;
+    .pw-toggle { position: absolute; right: 6px; min-height: 32px; padding: 4px 10px; font-size: 0.72rem; }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 8px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin-top: 8px;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue), var(--green));
+      transition: width 0.35s ease;
     }
 
-    /* Tables */
-    .table-wrap {
-      width: 100%;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.82rem;
-    }
-    th {
-      text-align: left;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    td {
-      padding: 10px 8px;
-      border-bottom: 1px solid rgba(30, 41, 59, 0.75);
-      white-space: nowrap;
-    }
-    tr:last-child td { border-bottom: none; }
-
-    /* SVG Charts */
+    /* Interactive Form Chart Container */
     .chart-wrap {
       width: 100%;
-      height: 220px;
+      position: relative;
       margin-top: 10px;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .chart-interactive {
+      touch-action: none;
+      cursor: crosshair;
     }
     .chart-svg {
       width: 100%;
-      height: 100%;
+      height: auto;
       display: block;
       overflow: visible;
     }
+    .scrub-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+    @media (min-width: 560px) {
+      .scrub-box { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
     .legend {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
       margin-top: 8px;
-      font-size: 0.72rem;
+      font-size: 0.71rem;
       color: var(--text-muted);
     }
     .legend-item { display: inline-flex; align-items: center; gap: 5px; }
     .dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-    /* Plan Highlight */
-    .plan-week {
-      background: rgba(30, 41, 59, 0.45);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 12px;
-    }
-    .plan-week.current {
-      background: rgba(56, 189, 248, 0.1);
-      border-color: var(--cyan);
-      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
-    }
-
-    /* Diagnostic Log */
-    .diag-log {
-      background: #090e1a;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.73rem;
-      color: var(--text-muted);
-      max-height: 120px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
-    /* Fixierte iOS Bottom Tab Bar */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 50;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
-      border-top: 1px solid var(--border);
-      padding: 6px 4px calc(6px + var(--safe-bottom));
+    /* Wochentage-Baukasten (Mo–So) */
+    .weekday-grid {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 2px;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 6px;
+      margin: 12px 0;
     }
-    .tab-btn {
+    .day-tile {
       appearance: none;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
+      border: 1px solid var(--border-strong);
+      background: var(--card-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 8px 3px;
+      min-height: 68px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 5px 2px;
-      min-height: 46px;
-      border-radius: 10px;
-      font-size: 0.58rem;
-      font-weight: 700;
+      gap: 4px;
       cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: center;
+    }
+    .day-tile:active { transform: scale(0.95); }
+    .day-tile .dt-name { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); }
+    .day-tile .dt-dot { width: 10px; height: 10px; border-radius: 99px; }
+    .day-tile .dt-type { font-size: 0.6rem; font-weight: 700; line-height: 1.15; }
+
+    .day-tile.t-rest { border-color: var(--border); opacity: 0.75; }
+    .day-tile.t-rest .dt-dot { background: var(--text-dim); }
+    .day-tile.t-easy { border-color: rgba(56, 189, 248, 0.55); background: rgba(56, 189, 248, 0.12); }
+    .day-tile.t-easy .dt-dot { background: var(--blue); }
+    .day-tile.t-easy .dt-type { color: var(--blue); }
+    .day-tile.t-quality { border-color: rgba(245, 158, 11, 0.6); background: rgba(245, 158, 11, 0.14); }
+    .day-tile.t-quality .dt-dot { background: var(--amber); }
+    .day-tile.t-quality .dt-type { color: var(--amber); }
+    .day-tile.t-long { border-color: rgba(34, 197, 94, 0.6); background: rgba(34, 197, 94, 0.14); }
+    .day-tile.t-long .dt-dot { background: var(--green); }
+    .day-tile.t-long .dt-type { color: var(--green); }
+    .day-tile.t-strength { border-color: rgba(167, 139, 250, 0.6); background: rgba(167, 139, 250, 0.14); }
+    .day-tile.t-strength .dt-dot { background: var(--purple); }
+    .day-tile.t-strength .dt-type { color: var(--purple); }
+    .day-tile.is-today { box-shadow: 0 0 0 2px #fff; }
+
+    /* Toggle Switch */
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 12px;
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; background: var(--border-strong);
+      border-radius: 99px; cursor: pointer; transition: 0.2s;
+    }
+    .slider:before {
+      content: ""; position: absolute; width: 20px; height: 20px;
+      left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    .switch input:checked + .slider { background: var(--blue); }
+    .switch input:checked + .slider:before { transform: translateX(20px); }
+
+    /* Wochenkarten */
+    details.week-card {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    details.week-card.is-current {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25);
+    }
+    details.week-card summary {
+      list-style: none; cursor: pointer; padding: 13px 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; font-weight: 700; font-size: 0.88rem; user-select: none;
+    }
+    details.week-card summary::-webkit-details-marker { display: none; }
+    .week-body {
+      padding: 0 12px 12px; border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .wo-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px; background: rgba(17, 25, 46, 0.9);
+      border: 1px solid var(--border); border-radius: 11px; margin-top: 8px;
+    }
+    .wo-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+    .wo-left input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--green); margin-top: 2px; flex-shrink: 0; cursor: pointer; }
+    .wo-done { text-decoration: line-through; color: var(--text-muted); }
+
+    /* Tables */
+    .table-wrap { width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    th {
+      text-align: left; font-size: 0.68rem; text-transform: uppercase;
+      letter-spacing: 0.05em; color: var(--text-muted);
+      padding: 9px 8px; border-bottom: 1px solid var(--border); white-space: nowrap;
+    }
+    td { padding: 10px 8px; border-bottom: 1px solid rgba(29, 41, 66, 0.75); white-space: nowrap; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none; width: 100%; height: 8px;
+      border-radius: 99px; background: var(--border-strong); outline: none; margin: 12px 0;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%;
+      background: var(--blue); border: 3px solid #fff; cursor: pointer;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.55);
+    }
+
+    /* Bottom Navigation (5 Tabs) */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 50;
+      background: rgba(12, 19, 36, 0.96);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px;
+    }
+    .tab-btn {
+      appearance: none; border: none; background: transparent; color: var(--text-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 3px; padding: 5px 2px; min-height: 48px; border-radius: 12px;
+      font-size: 0.65rem; font-weight: 700; cursor: pointer;
       transition: color 0.15s ease, background 0.15s ease;
     }
-    .tab-btn svg { width: 20px; height: 20px; }
-    .tab-btn.active {
-      color: var(--cyan);
-      background: var(--cyan-bg);
-    }
+    .tab-btn svg { width: 21px; height: 21px; }
+    .tab-btn.active { color: var(--blue); background: var(--blue-bg); }
 
-    /* Toast Benachrichtigungen */
+    /* Modal */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(4, 8, 16, 0.8); backdrop-filter: blur(6px);
+      display: flex; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    @media (min-width: 600px) { .modal-backdrop { align-items: center; } }
+    .modal-card {
+      width: 100%; max-width: 440px; background: var(--card);
+      border: 1px solid var(--border-strong); border-radius: 20px; padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6); margin-bottom: var(--safe-bottom);
+    }
+    .type-option {
+      width: 100%; text-align: left; padding: 11px 13px; border-radius: 12px;
+      border: 1px solid var(--border-strong); background: var(--card-soft); color: var(--text);
+      font-size: 0.86rem; font-weight: 700; display: flex; align-items: center;
+      justify-content: space-between; cursor: pointer; margin-top: 8px;
+    }
+    .type-option.selected { border-color: var(--blue); background: var(--blue-bg); }
+
+    /* Toast */
     #toast-box {
-      position: fixed;
-      top: calc(12px + var(--safe-top));
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 100;
-      width: min(360px, calc(100vw - 28px));
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
+      position: fixed; top: calc(12px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      z-index: 100; width: min(360px, calc(100vw - 28px));
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
     }
     .toast {
-      background: #1e293b;
-      border: 1px solid var(--border-strong);
-      border-left: 4px solid var(--cyan);
-      color: var(--text);
-      padding: 11px 14px;
-      border-radius: 12px;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: #1a2540; border: 1px solid var(--border-strong); border-left: 4px solid var(--blue);
+      color: var(--text); padding: 11px 14px; border-radius: 12px; font-size: 0.8rem; font-weight: 600;
       box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      pointer-events: auto;
     }
-    .toast.ok { border-left-color: var(--emerald); }
+    .toast.ok { border-left-color: var(--green); }
     .toast.err { border-left-color: var(--rose); }
-
     .hidden { display: none !important; }
   </style>
 </head>
@@ -493,413 +598,428 @@
   <!-- HEADER -->
   <header class="app-header">
     <div class="header-inner">
-      <div class="brand">
-        <div class="brand-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="13" cy="4" r="2"/><path d="M10 22l2-7 3 2v5"/><path d="M6 16l4-3 2-5-4-1-2 3"/><path d="M14 8l3 2 3-1"/>
-          </svg>
-        </div>
-        <div>
-          <h1 class="brand-title">Wien-Marathon 2027</h1>
-          <div class="brand-sub" id="hdr-countdown">Lade Countdown...</div>
+      <div class="header-row">
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="40" height="40" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="logo-blue-grad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0ea5e9" />
+                  <stop offset="100%" stop-color="#1d4ed8" />
+                </linearGradient>
+              </defs>
+              <rect width="40" height="40" rx="11" fill="url(#logo-blue-grad)" />
+              <g transform="translate(6, 6) scale(1.166)" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="14.5" cy="4.8" r="2.1" fill="#ffffff" stroke="none" />
+                <path d="M13.2 8.2 L10.6 13.5 L6.2 15.8" />
+                <path d="M10.6 13.5 L14.8 15.8 L13.8 20.5" />
+                <path d="M7.2 10.8 L10.4 8.6 L13.2 8.2 L15.8 10.6 L18.5 9.8" />
+              </g>
+            </svg>
+          </div>
+          <div>
+            <h1 class="brand-title">
+              Wien-Marathon 2027
+              <span class="badge badge-blue">4:00:00 · 5:41/km</span>
+            </h1>
+            <div class="brand-sub" id="hdr-countdown">Lade Countdown bis 18. April 2027...</div>
+          </div>
         </div>
       </div>
-      <div class="header-actions">
-        <button type="button" id="hdr-status-badge" class="status-badge" title="Sync-Status">Demo-Daten</button>
-        <button type="button" id="hdr-refresh-btn" class="refresh-btn" aria-label="Jetzt synchronisieren" title="Jetzt synchronisieren">
-          <span id="hdr-refresh-ico">↻</span>
-        </button>
+      <div class="header-badges">
+        <button type="button" id="hdr-status" class="badge badge-amber status-pill">Demo-Daten</button>
+        <span id="hdr-form-zone" class="badge badge-green">Form: --</span>
+        <span id="hdr-days-summary" class="badge badge-muted">-- Lauftage/Wo</span>
       </div>
     </div>
   </header>
 
   <main>
-    <!-- 1. ÜBERSICHT -->
-    <section id="view-overview" class="tab-view active">
-      <!-- Countdown & Ziel -->
-      <div class="card flex-between" style="background: linear-gradient(135deg, rgba(56, 189, 248, 0.16), var(--card) 65%); border-color: rgba(56, 189, 248, 0.35);">
-        <div>
-          <div class="kpi-label" style="color: var(--cyan);">Race Day · 18. April 2027</div>
-          <div style="font-size: 1.25rem; font-weight: 800; margin-top: 2px;">Sub-4:00:00 <span style="font-size: 0.86rem; color: var(--cyan);">· 5:41 min/km</span></div>
-          <div class="kpi-sub" id="ov-countdown-detail">-- Tage · -- Wochen · 2×/Woche</div>
-        </div>
-        <span class="badge badge-cyan">42,2 km</span>
-      </div>
-
+    <!-- ===================================================================== -->
+    <!-- TAB 1: HEUTE (ÜBERSICHT)                                              -->
+    <!-- ===================================================================== -->
+    <section id="view-today" class="tab-view active">
       <!-- Tagesempfehlung mit Readiness-Ring -->
-      <div class="card" id="ov-daily-card" style="cursor: pointer;">
-        <div class="flex-between">
+      <div class="card" style="background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), var(--card) 62%); border-color: rgba(56, 189, 248, 0.4);">
+        <div class="flex-between" style="margin-bottom: 12px;">
           <div style="display: flex; align-items: center; gap: 14px;">
-            <div style="position: relative; width: 64px; height: 64px; flex-shrink: 0;">
-              <svg width="64" height="64" viewBox="0 0 64 64" style="transform: rotate(-90deg);">
-                <circle cx="32" cy="32" r="26" stroke="#1e293b" stroke-width="6" fill="none"/>
-                <circle id="ov-ready-ring" cx="32" cy="32" r="26" stroke="#10b981" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="163.36" stroke-dashoffset="25"/>
+            <div style="position: relative; width: 68px; height: 68px; flex-shrink: 0;">
+              <svg width="68" height="68" viewBox="0 0 68 68" style="transform: rotate(-90deg);">
+                <circle cx="34" cy="34" r="28" stroke="#1d2942" stroke-width="6" fill="none"/>
+                <circle id="ov-ready-ring" cx="34" cy="34" r="28" stroke="#22c55e" stroke-width="6" fill="none" stroke-linecap="round" stroke-dasharray="175.93" stroke-dashoffset="30"/>
               </svg>
-              <span id="ov-ready-num" style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.05rem;">--</span>
+              <div style="position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;">
+                <span id="ov-ready-num" style="font-size: 1.12rem; font-weight: 800; line-height: 1;">--</span>
+                <span style="font-size: 0.56rem; color: var(--text-muted); font-weight: 700;">READY</span>
+              </div>
             </div>
             <div>
-              <div class="kpi-label" style="color: var(--cyan);" id="ov-daily-kicker">Tagesempfehlung Heute</div>
-              <div style="font-size: 1.04rem; font-weight: 800; margin-top: 2px;" id="ov-daily-title">--</div>
-              <div class="kpi-sub" id="ov-daily-sub">--</div>
+              <div class="kpi-label" style="color: var(--blue);" id="ov-today-kicker">Tagesempfehlung Heute</div>
+              <div style="font-size: 1.12rem; font-weight: 800; margin-top: 2px;" id="ov-today-title">--</div>
+              <div class="kpi-sub" id="ov-today-meta">--</div>
             </div>
           </div>
-          <button type="button" class="btn btn-primary btn-sm" data-goto="recommend">Details →</button>
+          <button type="button" class="btn btn-primary btn-sm" id="btn-ov-edit-today">Tag anpassen</button>
         </div>
+        <div class="card-soft" style="font-size: 0.81rem; color: #cbd5e1;" id="ov-today-reason">--</div>
       </div>
 
-      <!-- KPI-Grid (6 Kacheln) -->
+      <!-- 4 Kennzahlen-Karten -->
       <div class="grid grid-2">
+        <div class="card">
+          <div class="kpi-label">VO2max</div>
+          <div class="kpi-val" style="color: var(--blue);" id="ov-vo2">--</div>
+          <div class="kpi-sub">mL/kg/min · Ziel 48+</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">HRV-Status</div>
+          <div class="kpi-val" style="color: var(--green);" id="ov-hrv">-- ms</div>
+          <div class="kpi-sub" id="ov-hrv-eval">--</div>
+        </div>
         <div class="card">
           <div class="kpi-label">Aktuelle Form (TSB)</div>
           <div class="kpi-val" id="ov-tsb">--</div>
           <div class="kpi-sub" id="ov-ctl-atl">CTL -- · ATL --</div>
         </div>
         <div class="card">
-          <div class="kpi-label">VO2max</div>
-          <div class="kpi-val" style="color: var(--cyan);" id="ov-vo2">--</div>
-          <div class="kpi-sub">mL/kg/min · Ziel: 48+</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">HRV</div>
-          <div class="kpi-val" style="color: var(--emerald);" id="ov-hrv">-- ms</div>
-          <div class="kpi-sub" id="ov-hrv-sub">Letzter Wert</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Ruhe-HF</div>
-          <div class="kpi-val" id="ov-rhr">-- bpm</div>
-          <div class="kpi-sub" id="ov-sleep-sub">Schlaf: -- Std.</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Wochen-km (aktuell)</div>
-          <div class="kpi-val" style="color: var(--cyan);" id="ov-wk-km">-- km</div>
-          <div class="kpi-sub" id="ov-total-runs">-- Läufe gesamt</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">Letzter Lauf</div>
-          <div class="kpi-val" style="font-size: 1.15rem;" id="ov-last-dist">-- km</div>
-          <div class="kpi-sub" id="ov-last-meta">--</div>
+          <div class="kpi-label">Wochen-km</div>
+          <div class="kpi-val" style="color: var(--blue);" id="ov-wk-km">-- / -- km</div>
+          <div class="prog-track"><div class="prog-fill" id="ov-wk-bar" style="width: 0%;"></div></div>
         </div>
       </div>
 
-      <!-- Letzte 5 Läufe -->
+      <!-- KOMPAKTE FORMKURVE VORSCHAU -->
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title">Formkurve (30 Tage)</h2>
+            <p class="card-sub" id="ov-form-subtitle">Fitness (CTL) · Ermüdung (ATL) · Form (TSB)</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" data-goto="form">Details →</button>
+        </div>
+        <div class="chart-wrap" id="chart-form-mini"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background: var(--blue)"></span>Fitness (CTL)</span>
+          <span class="legend-item"><span class="dot" style="background: var(--magenta)"></span>Ermüdung (ATL)</span>
+          <span class="legend-item"><span class="dot" style="background: var(--green)"></span>Form (TSB)</span>
+        </div>
+      </div>
+
+      <!-- Letzte Läufe -->
       <div class="card">
         <div class="flex-between" style="margin-bottom: 10px;">
-          <h2 class="card-title">Letzte 5 Läufe</h2>
-          <button type="button" class="btn btn-sm" data-goto="progress">Alle anzeigen</button>
+          <div>
+            <h2 class="card-title">Letzte Läufe</h2>
+            <p class="card-sub" id="ov-act-sub">Synchronisierte Aktivitäten</p>
+          </div>
+          <button type="button" class="btn btn-sm" data-goto="form">Alle →</button>
         </div>
         <div class="table-wrap">
           <table>
             <thead>
-              <tr><th>Datum</th><th>Name</th><th>Distanz</th><th>Pace</th><th>Ø Puls</th></tr>
+              <tr><th>Datum</th><th>Aktivität</th><th>Distanz</th><th>Pace</th><th>Ø HF</th></tr>
             </thead>
-            <tbody id="ov-last5-body"></tbody>
+            <tbody id="ov-recent-body"></tbody>
           </table>
         </div>
       </div>
     </section>
 
-    <!-- 2. EMPFEHLUNG -->
-    <section id="view-recommend" class="tab-view">
-      <div class="card" style="background: linear-gradient(155deg, var(--card), #0f1b33);">
-        <div class="flex-between" style="margin-bottom: 12px;">
-          <div>
-            <div class="kpi-label" style="color: var(--cyan);" id="rec-date">--</div>
-            <h2 style="margin: 4px 0 0; font-size: 1.32rem; font-weight: 800;" id="rec-today-title">--</h2>
-          </div>
-          <span class="badge badge-emerald" id="rec-ready-badge">Readiness: --</span>
-        </div>
-
-        <div class="grid grid-3" style="margin-bottom: 14px;">
-          <div class="card-soft">
-            <div class="kpi-label">Distanz</div>
-            <div style="font-size: 1.02rem; font-weight: 800; margin-top: 3px;" id="rec-dist">--</div>
-          </div>
-          <div class="card-soft">
-            <div class="kpi-label">Ziel-Pace</div>
-            <div style="font-size: 1.02rem; font-weight: 800; color: var(--cyan); margin-top: 3px;" id="rec-pace">--</div>
-          </div>
-          <div class="card-soft">
-            <div class="kpi-label">Intensität</div>
-            <div style="font-size: 0.9rem; font-weight: 800; color: var(--emerald); margin-top: 4px;" id="rec-zone">--</div>
-          </div>
-        </div>
-
-        <div class="card-soft" style="margin-bottom: 12px;">
-          <div class="kpi-label" style="color: var(--cyan); margin-bottom: 5px;">Steuerung (TSB, HRV &amp; 2×/Woche-Rhythmus)</div>
-          <p id="rec-reason" style="margin: 0; font-size: 0.84rem; color: #cbd5e1;">--</p>
-        </div>
-
-        <div class="card-soft">
-          <div class="kpi-label" style="color: var(--amber); margin-bottom: 5px;">Nächste geplante Schlüsseleinheit</div>
-          <div style="font-weight: 700; font-size: 0.9rem;" id="rec-next-title">--</div>
-          <div class="kpi-sub" id="rec-next-desc">--</div>
-        </div>
-      </div>
-
-      <!-- Ziel-Pace-Zonen -->
-      <div class="card">
-        <h2 class="card-title">Ziel-Pace-Zonen für Sub-4:00</h2>
-        <p class="card-sub" style="margin-bottom: 10px;">Abgestimmt auf das Wien-Marathon-Zieltempo von 5:41 min/km</p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Trainingsbereich</th><th>Pace / km</th><th>Zweck</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>GA1 / Langer Lauf</strong></td><td style="color: var(--emerald); font-weight: 700;">6:15 – 6:45</td><td>Grundlage, Fettstoffwechsel, Longruns</td></tr>
-              <tr><td><strong>Marathon-Pace (MP)</strong></td><td style="color: var(--cyan); font-weight: 700;">5:41</td><td>Exaktes Wettkampftempo (4:00:00)</td></tr>
-              <tr><td><strong>Tempo / Schwelle</strong></td><td style="color: var(--amber); font-weight: 700;">5:10 – 5:25</td><td>Laktatschwelle anheben (20–35 Min.)</td></tr>
-              <tr><td><strong>Intervalle (VO2max)</strong></td><td style="color: var(--rose); font-weight: 700;">4:50 – 5:05</td><td>1000 m Wiederholungen</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FITNESS -->
-    <section id="view-fitness" class="tab-view">
-      <div class="grid grid-3">
-        <div class="card">
-          <div class="kpi-label">CTL (Fitness)</div>
-          <div class="kpi-val" style="color: var(--cyan);" id="fit-ctl">--</div>
-          <div class="kpi-sub">42-Tage-Basis</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">ATL (Ermüdung)</div>
-          <div class="kpi-val" style="color: var(--amber);" id="fit-atl">--</div>
-          <div class="kpi-sub">7-Tage-Last</div>
-        </div>
-        <div class="card">
-          <div class="kpi-label">TSB (Form)</div>
-          <div class="kpi-val" id="fit-tsb">--</div>
-          <div class="kpi-sub" id="fit-tsb-interp">--</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="flex-between">
-          <div>
-            <h2 class="card-title">Formkurve (CTL / ATL / TSB)</h2>
-            <p class="card-sub">Verlauf der letzten 42 Tage</p>
-          </div>
-          <span class="badge badge-cyan" id="fit-source-badge">Demo</span>
-        </div>
-        <div class="chart-wrap" id="chart-form"></div>
-      </div>
-
-      <div class="card">
-        <div class="flex-between">
-          <div>
-            <h2 class="card-title">HRV &amp; Ruhe-HF Trend</h2>
-            <p class="card-sub">Regenerations-Verlauf der letzten 30 Tage</p>
-          </div>
-          <span class="badge badge-emerald" id="fit-hrv-badge">HRV: -- ms</span>
-        </div>
-        <div class="chart-wrap" id="chart-hrv"></div>
-      </div>
-    </section>
-
-    <!-- 4. PROGNOSE -->
-    <section id="view-forecast" class="tab-view">
-      <div class="card" style="background: linear-gradient(145deg, var(--card), #0c213a); border-color: rgba(56, 189, 248, 0.35);">
-        <div class="flex-between" style="margin-bottom: 12px;">
-          <div>
-            <h2 class="card-title">Sub-4:00 Ziel-Check &amp; Prognose</h2>
-            <p class="card-sub">Riegel-Formel aus deinen besten Läufen ≥ 5 km + CTL/Umfang-Faktor</p>
-          </div>
-          <span class="badge badge-emerald" id="fc-status-badge">--</span>
-        </div>
-
-        <div class="grid grid-2" style="margin-bottom: 14px;">
-          <div class="card-soft">
-            <div class="kpi-label">Geschätzte Marathonzeit</div>
-            <div class="kpi-val" style="font-size: 1.65rem;" id="fc-time">--:--:--</div>
-            <div class="kpi-sub" style="color: var(--cyan);" id="fc-pace">--:-- min/km</div>
-          </div>
-          <div class="card-soft">
-            <div class="kpi-label">Differenz zu 4:00:00</div>
-            <div class="kpi-val" style="font-size: 1.35rem;" id="fc-diff">--</div>
-            <div class="kpi-sub" id="fc-ref">Referenz: --</div>
-          </div>
-        </div>
-
-        <div class="kpi-label" style="margin-bottom: 8px;">Durchgangszeiten für 3:59:00 (5:40 min/km)</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr><th>Marke</th><th>Distanz</th><th>Ziel 3:59:00</th><th>Pace</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>5 km</strong></td><td>5,0 km</td><td style="color: var(--cyan); font-weight: 700;">0:28:20</td><td>5:40 /km</td></tr>
-              <tr><td><strong>10 km</strong></td><td>10,0 km</td><td style="color: var(--cyan); font-weight: 700;">0:56:40</td><td>5:40 /km</td></tr>
-              <tr><td><strong>Halbmarathon</strong></td><td>21,1 km</td><td style="color: var(--cyan); font-weight: 700;">1:59:33</td><td>5:40 /km</td></tr>
-              <tr><td><strong>30 km</strong></td><td>30,0 km</td><td style="color: var(--cyan); font-weight: 700;">2:50:00</td><td>5:40 /km</td></tr>
-              <tr><td><strong>35 km</strong></td><td>35,0 km</td><td style="color: var(--cyan); font-weight: 700;">3:18:20</td><td>5:40 /km</td></tr>
-              <tr style="background: rgba(16, 185, 129, 0.08);">
-                <td><strong>Ziel Wien</strong></td><td><strong>42,2 km</strong></td><td style="color: var(--emerald); font-weight: 800;">3:59:00</td><td style="color: var(--emerald); font-weight: 700;">5:40 /km</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FORTSCHRITT -->
-    <section id="view-progress" class="tab-view">
-      <div class="card">
-        <div class="flex-between">
-          <div>
-            <h2 class="card-title">Wochenkilometer (letzte 12 Wochen)</h2>
-            <p class="card-sub">Summe deiner gelaufenen Kilometer pro Kalenderwoche</p>
-          </div>
-          <span class="badge badge-cyan" id="prog-total-km">Gesamt: -- km</span>
-        </div>
-        <div class="chart-wrap" id="chart-weekly"></div>
-      </div>
-
-      <div class="card">
-        <div class="flex-between">
-          <div>
-            <h2 class="card-title">Pace-Entwicklung (letzte Läufe)</h2>
-            <p class="card-sub">Durchschnittspace in min/km (höher = schneller)</p>
-          </div>
-          <span class="badge badge-emerald" id="prog-avg-pace">Ø --:-- /km</span>
-        </div>
-        <div class="chart-wrap" id="chart-pace"></div>
-      </div>
-
-      <div class="card">
+    <!-- ===================================================================== -->
+    <!-- TAB 2: FORM (INTERAKTIVE FORMKURVE & ANALYSE)                         -->
+    <!-- ===================================================================== -->
+    <section id="view-form" class="tab-view">
+      <!-- Großes interaktives Formkurven-Diagramm -->
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
         <div class="flex-between" style="margin-bottom: 10px;">
-          <h2 class="card-title">Alle synchronisierten Läufe</h2>
-          <span class="badge badge-cyan" id="prog-runs-count">0 Läufe</span>
+          <div>
+            <h2 class="card-title">Interaktive Formkurve (CTL / ATL / TSB)</h2>
+            <p class="card-sub">Antippen oder über die Kurve fahren für Tagesdetails</p>
+          </div>
+          <span id="form-current-zone-badge" class="badge badge-green">--</span>
         </div>
-        <div class="table-wrap" style="max-height: 360px; overflow-y: auto;">
-          <table>
-            <thead>
-              <tr><th>Datum</th><th>Name</th><th>Distanz</th><th>Zeit</th><th>Pace</th><th>Ø Puls</th><th>Load</th></tr>
-            </thead>
-            <tbody id="prog-all-body"></tbody>
-          </table>
+
+        <!-- Zeitraum-Umschalter & Ein-/Ausblendbare Kurven -->
+        <div class="flex-between" style="margin-bottom: 8px;">
+          <div class="pill-group" id="form-range-group">
+            <button type="button" class="pill-btn" data-days="30">30 Tage</button>
+            <button type="button" class="pill-btn active" data-days="60">60 Tage</button>
+            <button type="button" class="pill-btn" data-days="90">90 Tage</button>
+          </div>
+          <div class="flex-row">
+            <button type="button" class="chip-btn active" data-series="ctl"><span class="dot" style="background: var(--blue)"></span>CTL</button>
+            <button type="button" class="chip-btn active" data-series="atl"><span class="dot" style="background: var(--magenta)"></span>ATL</button>
+            <button type="button" class="chip-btn active" data-series="tsb"><span class="dot" style="background: var(--green)"></span>TSB</button>
+          </div>
+        </div>
+
+        <!-- Interaktives SVG -->
+        <div class="chart-wrap chart-interactive" id="chart-form-main"></div>
+
+        <!-- Interaktive Detail-Box (Scrubbing / Aktueller Tag) -->
+        <div class="scrub-box" id="form-scrub-box">
+          <div>
+            <div class="kpi-label">Datum</div>
+            <div style="font-size: 0.9rem; font-weight: 800; margin-top: 2px;" id="sc-date">--</div>
+            <div class="kpi-sub" id="sc-zone" style="font-weight: 700;">--</div>
+          </div>
+          <div>
+            <div class="kpi-label" style="color: var(--blue);">Fitness (CTL)</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: var(--blue); margin-top: 2px;" id="sc-ctl">--</div>
+            <div class="kpi-sub">42-Tage-Schnitt</div>
+          </div>
+          <div>
+            <div class="kpi-label" style="color: var(--magenta);">Ermüdung (ATL)</div>
+            <div style="font-size: 1.05rem; font-weight: 800; color: var(--magenta); margin-top: 2px;" id="sc-atl">--</div>
+            <div class="kpi-sub">7-Tage-Last</div>
+          </div>
+          <div>
+            <div class="kpi-label" style="color: var(--green);">Form (TSB)</div>
+            <div style="font-size: 1.05rem; font-weight: 800; margin-top: 2px;" id="sc-tsb">--</div>
+            <div class="kpi-sub">CTL − ATL</div>
+          </div>
+        </div>
+
+        <!-- Zonen-Legende -->
+        <div class="legend" style="margin-top: 10px;">
+          <span class="legend-item"><span class="dot" style="background: rgba(34, 197, 94, 0.55)"></span>Frisch (+5 bis +25)</span>
+          <span class="legend-item"><span class="dot" style="background: rgba(56, 189, 248, 0.45)"></span>Optimal (−10 bis +5)</span>
+          <span class="legend-item"><span class="dot" style="background: rgba(245, 158, 11, 0.5)"></span>Aufbau (−10 bis −30)</span>
+          <span class="legend-item"><span class="dot" style="background: rgba(244, 63, 94, 0.55)"></span>Überlastung (&lt; −30)</span>
+        </div>
+      </div>
+
+      <!-- 4 Kennzahlen-Zusammenfassung -->
+      <div class="grid grid-4">
+        <div class="card">
+          <div class="kpi-label">Fitness (CTL)</div>
+          <div class="kpi-val" style="color: var(--blue);" id="fm-ctl">--</div>
+          <div class="kpi-sub">Chronische Last</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Ermüdung (ATL)</div>
+          <div class="kpi-val" style="color: var(--magenta);" id="fm-atl">--</div>
+          <div class="kpi-sub">Akute Last</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Form (TSB)</div>
+          <div class="kpi-val" id="fm-tsb">--</div>
+          <div class="kpi-sub" id="fm-tsb-status">--</div>
+        </div>
+        <div class="card">
+          <div class="kpi-label">Ramp Rate (7T)</div>
+          <div class="kpi-val" id="fm-ramp">--</div>
+          <div class="kpi-sub">Ideal: +1 bis +5 /Wo</div>
+        </div>
+      </div>
+
+      <!-- 12-Wochen-Kilometer-Balkendiagramm -->
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title">12-Wochen-Kilometer</h2>
+            <p class="card-sub">Gelaufene Wochenumfänge der letzten 12 Kalenderwochen</p>
+          </div>
+          <span class="badge badge-blue" id="fm-12w-avg">Ø -- km/Wo</span>
+        </div>
+        <div class="chart-wrap" id="chart-12w-km"></div>
+      </div>
+
+      <!-- HRV & Ruhepuls-Verlauf -->
+      <div class="card">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title">HRV &amp; Ruhepuls-Verlauf</h2>
+            <p class="card-sub">Regenerations-Trend (HRV in ms · Ruhepuls in bpm)</p>
+          </div>
+          <span class="badge badge-green" id="fm-hrv-rhr-badge">-- ms · -- bpm</span>
+        </div>
+        <div class="chart-wrap" id="chart-hrv-rhr"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="dot" style="background: var(--green)"></span>HRV (ms)</span>
+          <span class="legend-item"><span class="dot" style="background: var(--amber)"></span>Ruhepuls (bpm)</span>
         </div>
       </div>
     </section>
 
-    <!-- 6. PLAN -->
+    <!-- ===================================================================== -->
+    <!-- TAB 3: PLAN (INDIVIDUELL WÄHLBARE TRAININGSTAGE)                      -->
+    <!-- ===================================================================== -->
     <section id="view-plan" class="tab-view">
+      <div class="card" style="border-color: rgba(56, 189, 248, 0.35);">
+        <div class="flex-between">
+          <div>
+            <h2 class="card-title">Individuelle Trainingstage (Kein fixer Tag)</h2>
+            <p class="card-sub">Tippe auf Mo–So, um zyklisch Ruhetag, Locker, Qualität, Long Run oder Kraft zu wählen.</p>
+          </div>
+          <span class="badge badge-blue" id="plan-active-days-badge">-- Lauftage/Wo</span>
+        </div>
+
+        <div class="flex-row" style="margin-top: 10px;">
+          <span class="kpi-label" style="margin-right: 4px;">Presets:</span>
+          <button type="button" class="btn btn-xs" data-preset="2">2 Tage</button>
+          <button type="button" class="btn btn-xs" data-preset="3">3 Tage</button>
+          <button type="button" class="btn btn-xs" data-preset="4">4 Tage</button>
+          <button type="button" class="btn btn-xs" data-preset="5">5 Tage</button>
+        </div>
+
+        <div class="weekday-grid" id="weekday-grid"></div>
+
+        <div class="legend" style="margin-top: 4px; margin-bottom: 12px;">
+          <span class="legend-item"><span class="dot" style="background: var(--text-dim)"></span>Ruhe</span>
+          <span class="legend-item"><span class="dot" style="background: var(--blue)"></span>Locker (GA1)</span>
+          <span class="legend-item"><span class="dot" style="background: var(--amber)"></span>Qualität</span>
+          <span class="legend-item"><span class="dot" style="background: var(--green)"></span>Long Run</span>
+          <span class="legend-item"><span class="dot" style="background: var(--purple)"></span>Kraft</span>
+        </div>
+
+        <div class="switch-row">
+          <div>
+            <div style="font-size: 0.84rem; font-weight: 700;">Modus „Flexibler Wochen-Pool“</div>
+            <div class="kpi-sub" style="margin: 0;">Einheiten ohne festen Wochentag beliebig in der Woche abhaken.</div>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="toggle-pool-mode" />
+            <span class="slider"></span>
+          </label>
+        </div>
+      </div>
+
+      <!-- 16-Wochen-Trainingsplan -->
       <div class="card">
         <div class="flex-between" style="margin-bottom: 12px;">
           <div>
-            <h2 class="card-title">16-Wochen-Trainingsplan (2×/Woche)</h2>
-            <p class="card-sub">1× Qualität/Marathon-Pace + 1× Langer Lauf bis 18. April 2027</p>
+            <h2 class="card-title">16-Wochen-Trainingsplan Wien 2027</h2>
+            <p class="card-sub">Kilometer verteilen sich automatisch · Einheiten pro Woche tauschbar</p>
           </div>
-          <span class="badge badge-cyan" id="plan-current-badge">Woche --</span>
+          <span class="badge badge-green" id="plan-cur-week-badge">Woche -- / 16</span>
         </div>
-        <div id="plan-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+        <div id="plan-weeks-container" style="display: flex; flex-direction: column; gap: 10px;"></div>
       </div>
     </section>
 
-    <!-- 7. SYNC -->
+    <!-- ===================================================================== -->
+    <!-- TAB 4: PACE (ZIELZEIT-RECHNER & SPLITS)                               -->
+    <!-- ===================================================================== -->
+    <section id="view-pace" class="tab-view">
+      <div class="card">
+        <h2 class="card-title">Marathon Zielzeit-Rechner</h2>
+        <p class="card-sub">Standard: 4:00:00 (5:41/km) – flexibel per Regler anpassbar</p>
+
+        <div class="card-soft" style="margin: 14px 0;">
+          <div class="grid grid-3" style="text-align: center;">
+            <div>
+              <div class="kpi-label">Zielzeit</div>
+              <div class="kpi-val" id="pace-target-time">4:00:00</div>
+            </div>
+            <div>
+              <div class="kpi-label">Ø Pace</div>
+              <div class="kpi-val" style="color: var(--blue);" id="pace-target-pace">5:41 /km</div>
+            </div>
+            <div>
+              <div class="kpi-label">Tempo</div>
+              <div class="kpi-val" style="color: var(--green);" id="pace-target-speed">10,55 km/h</div>
+            </div>
+          </div>
+          <input type="range" id="pace-slider" min="180" max="330" step="1" value="240" />
+          <div class="flex-between kpi-sub">
+            <span>3:00:00</span>
+            <button type="button" class="btn btn-xs" id="btn-pace-reset">Reset 4:00:00</button>
+            <span>5:30:00</span>
+          </div>
+        </div>
+
+        <h3 class="card-title" style="font-size: 0.9rem; margin-bottom: 8px;">Trainingsbereiche</h3>
+        <div class="grid grid-2" id="pace-zones-grid" style="margin-bottom: 16px;"></div>
+
+        <h3 class="card-title" style="font-size: 0.9rem; margin-bottom: 8px;">Durchgangszeiten (Splits)</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Marke</th><th>Distanz</th><th>Durchgangszeit</th><th>Pace</th></tr>
+            </thead>
+            <tbody id="pace-splits-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: SYNC (INTERVALS.ICU API v1)                                    -->
+    <!-- ===================================================================== -->
     <section id="view-sync" class="tab-view">
       <div class="card" style="border-color: rgba(56, 189, 248, 0.4);">
         <div class="flex-between" style="margin-bottom: 12px;">
           <div>
-            <h2 class="card-title" style="color: var(--cyan);">Intervals.icu API v1 Verbindung</h2>
-            <p class="card-sub">Dein API-Schlüssel wird ausschließlich lokal auf deinem Gerät (localStorage) gespeichert.</p>
+            <h2 class="card-title" style="color: var(--blue);">Intervals.icu Live-Sync (API v1)</h2>
+            <p class="card-sub">Kein Schlüssel im Code – dein API-Key bleibt sicher lokal im iPhone (localStorage).</p>
           </div>
-          <span class="badge badge-amber" id="sync-tab-badge">Nicht verbunden</span>
+          <span class="badge badge-amber" id="sync-status-badge">Demo-Daten</span>
         </div>
 
-        <form id="form-icu" class="grid grid-resp-2" style="margin-bottom: 14px;">
+        <form id="form-sync" class="grid grid-resp-2" style="margin-bottom: 14px;">
           <div>
-            <label class="fl" for="icu-key">Intervals.icu API-Schlüssel</label>
+            <label class="fl" for="in-apikey">Intervals.icu API-Key</label>
             <div class="input-pw-wrap">
-              <input type="password" id="icu-key" placeholder="API-Schlüssel einfügen..." autocomplete="off" />
-              <button type="button" class="btn btn-sm pw-toggle" id="btn-toggle-pw">Zeigen</button>
+              <input type="password" id="in-apikey" placeholder="Persönlichen API-Key einfügen..." autocomplete="off" />
+              <button type="button" class="btn btn-xs pw-toggle" id="btn-toggle-pw">Zeigen</button>
             </div>
           </div>
           <div>
-            <label class="fl" for="icu-athlete">Athlete ID (Standard: 0 = automatisch)</label>
-            <input type="text" id="icu-athlete" value="0" placeholder="0" required />
+            <label class="fl" for="in-athlete">Athlete-ID (Standard: 0 = automatisch)</label>
+            <input type="text" id="in-athlete" value="0" placeholder="0" required />
           </div>
           <div style="grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px;">
             <button type="submit" class="btn btn-primary" style="flex: 1;">Speichern &amp; Jetzt synchronisieren</button>
-            <button type="button" class="btn btn-danger" id="btn-clear-key">API-Key löschen</button>
+            <button type="button" class="btn btn-danger" id="btn-reset-demo">Auf Demo-Daten zurücksetzen</button>
           </div>
         </form>
 
-        <!-- Live-Statusbox & Diagnose-Log -->
         <div class="card-soft" style="margin-bottom: 12px;">
-          <div class="flex-between" style="margin-bottom: 6px;">
-            <span class="kpi-label" style="color: var(--cyan);">Sync-Status &amp; Diagnose</span>
+          <div class="flex-between" style="margin-bottom: 4px;">
+            <span class="kpi-label" style="color: var(--blue);">Status</span>
             <span class="kpi-sub" id="sync-last-time" style="margin: 0;">Noch nicht synchronisiert</span>
           </div>
-          <div style="font-size: 0.82rem; font-weight: 700; margin-bottom: 8px;" id="sync-summary">Aktuell werden Demo-Daten angezeigt.</div>
-          <div class="diag-log" id="diag-log">
-            <div>Bereit. API-Schlüssel eintragen und synchronisieren.</div>
-          </div>
+          <div style="font-size: 0.82rem; font-weight: 700;" id="sync-msg">Kein API-Key gespeichert – 90-Tage-Demo-Daten aktiv.</div>
         </div>
 
         <div class="card-soft" style="font-size: 0.78rem; color: #cbd5e1;">
-          <strong style="color: var(--cyan); display: block; margin-bottom: 4px;">Wo finde ich meinen API-Schlüssel?</strong>
-          Öffne <strong>intervals.icu</strong> → <strong>Settings</strong> → <strong>Developer Settings</strong> → kopiere deinen <strong>API Key</strong> hier hinein. Die Athlete ID kann auf <strong>0</strong> bleiben.
-        </div>
-      </div>
-
-      <!-- Manuell Lauf hinzufügen -->
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom: 10px;">Lauf manuell hinzufügen</h2>
-        <form id="form-add-run" class="grid grid-2">
-          <div><label class="fl" for="in-date">Datum</label><input type="date" id="in-date" required /></div>
-          <div><label class="fl" for="in-name">Name / Typ</label><input type="text" id="in-name" placeholder="z.B. Langer Lauf" required /></div>
-          <div><label class="fl" for="in-dist">Distanz (km)</label><input type="number" id="in-dist" step="0.01" min="0.5" max="100" placeholder="z.B. 18.5" required /></div>
-          <div><label class="fl" for="in-time">Zeit (hh:mm:ss)</label><input type="text" id="in-time" placeholder="z.B. 1:48:00" required /></div>
-          <div><label class="fl" for="in-hr">Ø Puls (bpm)</label><input type="number" id="in-hr" min="80" max="220" placeholder="z.B. 148" /></div>
-          <div style="display: flex; align-items: flex-end;">
-            <button type="submit" class="btn btn-emerald" style="width: 100%;">Lauf speichern</button>
-          </div>
-        </form>
-      </div>
-
-      <!-- JSON Backup -->
-      <div class="card">
-        <h2 class="card-title" style="margin-bottom: 10px;">JSON-Backup Export / Import</h2>
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-          <button type="button" class="btn btn-sm" id="btn-export-json">JSON exportieren</button>
-          <label class="btn btn-sm" style="margin: 0;">
-            JSON importieren
-            <input type="file" id="in-import-json" accept=".json,application/json" class="hidden" />
-          </label>
-          <button type="button" class="btn btn-sm" id="btn-restore-demo">Demo-Daten laden</button>
+          <strong style="color: var(--blue); display: block; margin-bottom: 4px;">API-Key finden (Intervals.icu)</strong>
+          Öffne <strong>intervals.icu</strong> → <strong>Settings</strong> → <strong>Developer Settings</strong> → <strong>API Key</strong> kopieren. Beim Sync werden parallel 180 Tage Aktivitäten und 90 Tage Wellness-Daten (inkl. CTL, ATL, HRV, Ruhepuls) geladen.
         </div>
       </div>
     </section>
   </main>
 
-  <!-- FIXE iOS BOTTOM-TAB-LEISTE (7 BEREICHE) -->
+  <!-- MODAL: EINHEIT TAUSCHEN / TAG ÄNDERN -->
+  <div id="day-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="flex-between" style="margin-bottom: 6px;">
+        <h3 class="card-title" id="modal-title">Tag anpassen</h3>
+        <button type="button" class="btn btn-xs" id="btn-modal-close">Schließen</button>
+      </div>
+      <p class="card-sub" id="modal-sub" style="margin-bottom: 10px;">Auswahl:</p>
+      <div id="modal-options"></div>
+    </div>
+  </div>
+
+  <!-- UNTERE NAVIGATION (5 TABS) -->
   <nav class="bottom-nav" aria-label="Hauptnavigation">
-    <button type="button" class="tab-btn active" data-tab="overview">
+    <button type="button" class="tab-btn active" data-tab="today">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-      <span>Übersicht</span>
+      <span>Heute</span>
     </button>
-    <button type="button" class="tab-btn" data-tab="recommend">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>
-      <span>Empf.</span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="fitness">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-      <span>Fitness</span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="forecast">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
-      <span>Prognose</span>
-    </button>
-    <button type="button" class="tab-btn" data-tab="progress">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg>
-      <span>Fortschr.</span>
+    <button type="button" class="tab-btn" data-tab="form">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Form</span>
     </button>
     <button type="button" class="tab-btn" data-tab="plan">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
       <span>Plan</span>
+    </button>
+    <button type="button" class="tab-btn" data-tab="pace">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg>
+      <span>Pace</span>
     </button>
     <button type="button" class="tab-btn" data-tab="sync">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
@@ -910,26 +1030,78 @@
   <script>
     (() => {
       // =========================================================================
-      // KONSTANTEN & DEMO-DATEN (KEIN HARDCODED API-KEY!)
+      // KONSTANTEN (KEIN HARDCODED API-KEY!)
       // =========================================================================
-      const STORAGE_KEY = 'wien2027_icu_pwa_v4';
+      const STORAGE_KEY = 'wien2027_formkurve_pwa_v1';
       const RACE_DATE = new Date('2027-04-18T09:00:00');
-      const PLAN_START = new Date('2026-12-28T00:00:00'); // 16 Wochen vor 18.04.2027
+      const PLAN_START = new Date('2026-12-28T00:00:00');
       const MARATHON_KM = 42.195;
-      const TARGET_SEC = 4 * 3600; // 4:00:00
+
+      const DAY_SHORT = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
+      const DAY_LONG = ['Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag', 'Sonntag'];
+      const TYPE_CYCLE = ['rest', 'easy', 'quality', 'long', 'strength'];
+
+      const WORKOUT_TYPES = {
+        rest:     { label: 'Ruhetag / Mobility', short: 'Ruhe',     cls: 't-rest',     badge: 'badge-muted',  isRun: false, pace: 'Aktiv / Pause' },
+        easy:     { label: 'Locker (GA1)',       short: 'Locker',   cls: 't-easy',     badge: 'badge-blue',   isRun: true,  pace: '6:15–6:40 /km' },
+        quality:  { label: 'Qualität / Tempo',   short: 'Qualität', cls: 't-quality',  badge: 'badge-amber',  isRun: true,  pace: '5:15–5:41 /km' },
+        long:     { label: 'Langer Lauf',        short: 'Long Run', cls: 't-long',     badge: 'badge-green',  isRun: true,  pace: '6:15–6:35 /km' },
+        strength: { label: 'Kraft / Stabi',      short: 'Kraft',    cls: 't-strength', badge: 'badge-purple', isRun: false, pace: '30–40 Min.' }
+      };
+
+      const WEEKS_META = [
+        { w: 1,  phase: 'Grundlage', km: 34 },
+        { w: 2,  phase: 'Grundlage', km: 38 },
+        { w: 3,  phase: 'Grundlage', km: 42 },
+        { w: 4,  phase: 'Grundlage', km: 32 },
+        { w: 5,  phase: 'Aufbau',    km: 44 },
+        { w: 6,  phase: 'Aufbau',    km: 48 },
+        { w: 7,  phase: 'Aufbau',    km: 52 },
+        { w: 8,  phase: 'Aufbau',    km: 38 },
+        { w: 9,  phase: 'Aufbau',    km: 54 },
+        { w: 10, phase: 'Aufbau',    km: 58 },
+        { w: 11, phase: 'Peak',      km: 62 },
+        { w: 12, phase: 'Peak',      km: 50 },
+        { w: 13, phase: 'Peak',      km: 64 },
+        { w: 14, phase: 'Tapering',  km: 44 },
+        { w: 15, phase: 'Tapering',  km: 30 },
+        { w: 16, phase: 'Tapering',  km: 52 }
+      ];
 
       function toISO(d) {
         return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
       }
+      function fmtDateShort(iso) {
+        if (!iso || iso.length < 10) return '--';
+        return `${iso.slice(8, 10)}.${iso.slice(5, 7)}.`;
+      }
+      function getMondayIndex(d) { return (d.getDay() + 6) % 7; }
 
+      // TSB Formzonen-Bewertung
+      function getTsbZone(tsb) {
+        if (tsb > 25) return { label: 'Übergang / Pause', badge: 'badge-muted', color: '#94a3b8' };
+        if (tsb >= 5) return { label: 'Frisch / Taper', badge: 'badge-green', color: '#22c55e' };
+        if (tsb >= -10) return { label: 'Optimal', badge: 'badge-blue', color: '#38bdf8' };
+        if (tsb >= -30) return { label: 'Aufbau (Produktiv)', badge: 'badge-amber', color: '#f59e0b' };
+        return { label: 'Überlastung', badge: 'badge-rose', color: '#f43f5e' };
+      }
+
+      // --- REALISTISCHE 90-TAGE DEMO-DATEN ---
       function buildDemoWellness() {
         const list = [];
         const today = new Date();
-        let ctl = 26, atl = 24;
-        for (let i = 59; i >= 0; i--) {
+        let ctl = 24, atl = 22;
+        for (let i = 89; i >= 0; i--) {
           const d = new Date(today);
           d.setDate(today.getDate() - i);
-          const load = (d.getDay() === 0) ? 85 : (d.getDay() === 3 ? 60 : 0);
+          const dow = d.getDay();
+          const weekBlock = Math.floor((89 - i) / 7);
+          const isCutback = (weekBlock % 4 === 3);
+          let load = 0;
+          if (dow === 0) load = isCutback ? 60 : 88 + weekBlock * 2.2;
+          else if (dow === 3) load = isCutback ? 42 : 62 + weekBlock * 1.4;
+          else if (dow === 5) load = isCutback ? 0 : 40 + weekBlock * 0.8;
+
           ctl = ctl + (load - ctl) / 42;
           atl = atl + (load - atl) / 7;
           list.push({
@@ -937,79 +1109,61 @@
             ctl: +ctl.toFixed(1),
             atl: +atl.toFixed(1),
             tsb: +(ctl - atl).toFixed(1),
-            restingHR: Math.round(52 + Math.sin(i / 4) * 2),
-            hrv: Math.round(56 + Math.cos(i / 3) * 5),
-            sleepSecs: Math.round((7.3 + Math.sin(i / 2) * 0.5) * 3600),
-            vo2max: +(47.2 + (59 - i) * 0.008).toFixed(1),
-            readiness: null
+            hrv: Math.round(58 + Math.sin(i / 4) * 5 + (isCutback ? 3 : 0)),
+            restingHR: Math.round(52 - Math.sin(i / 4) * 2),
+            vo2max: +(46.8 + (89 - i) * 0.012).toFixed(1)
           });
         }
         return list;
       }
 
       function buildDemoRuns() {
+        const runs = [];
         const today = new Date();
-        const templates = [
-          { daysAgo: 74, name: 'Lockerer Einstieg', dist: 8.5, sec: 3060, hr: 147, load: 45 },
-          { daysAgo: 70, name: 'Langer Lauf', dist: 14.0, sec: 5150, hr: 148, load: 72 },
-          { daysAgo: 63, name: 'Tempolauf', dist: 9.2, sec: 3180, hr: 159, load: 60 },
-          { daysAgo: 59, name: 'Langer Lauf Donau', dist: 15.5, sec: 5690, hr: 149, load: 80 },
-          { daysAgo: 52, name: 'Marathon-Pace Block', dist: 10.0, sec: 3440, hr: 156, load: 64 },
-          { daysAgo: 48, name: 'Langer Lauf', dist: 16.5, sec: 6040, hr: 150, load: 84 },
-          { daysAgo: 41, name: 'Intervalle 5x1000m', dist: 9.5, sec: 3220, hr: 162, load: 66 },
-          { daysAgo: 37, name: 'Entlastungs-Longrun', dist: 14.0, sec: 5110, hr: 146, load: 70 },
-          { daysAgo: 30, name: 'Tempolauf 5 km', dist: 10.2, sec: 3480, hr: 160, load: 68 },
-          { daysAgo: 26, name: 'Langer Lauf', dist: 18.0, sec: 6570, hr: 151, load: 92 },
-          { daysAgo: 19, name: 'Marathon-Pace 6 km', dist: 10.8, sec: 3695, hr: 157, load: 71 },
-          { daysAgo: 15, name: 'Langer Lauf', dist: 19.5, sec: 7110, hr: 152, load: 99 },
-          { daysAgo: 8,  name: 'Tempo / Schwelle', dist: 10.5, sec: 3560, hr: 161, load: 70 },
-          { daysAgo: 4,  name: 'Langer Lauf 20er', dist: 20.2, sec: 7350, hr: 151, load: 103 }
-        ];
-        return templates.map((t, idx) => {
-          const d = new Date(today);
-          d.setDate(today.getDate() - t.daysAgo);
-          return {
-            id: 'demo_' + idx,
-            date: toISO(d),
-            name: t.name,
-            distance: t.dist,
-            movingTime: t.sec,
-            avgHr: t.hr,
-            maxHr: t.hr + 14,
-            load: t.load,
-            elevGain: 45,
-            source: 'Demo'
-          };
-        });
+        for (let w = 11; w >= 0; w--) {
+          const isCut = (w % 4 === 2);
+          const longKm = isCut ? 15 : Math.min(26, 15 + (11 - w) * 1.1);
+          const qualKm = isCut ? 8.5 : 10.5 + (11 - w) * 0.2;
+          const easyKm = isCut ? 0 : 8.0;
+
+          const dLong = new Date(today); dLong.setDate(today.getDate() - w * 7 - 1);
+          const dQual = new Date(today); dQual.setDate(today.getDate() - w * 7 - 4);
+          runs.push({
+            id: `demo_q_${w}`, date: toISO(dQual), name: w % 2 === 0 ? 'Marathon-Pace Block' : 'Tempo / Schwelle',
+            distance: +qualKm.toFixed(1), movingTime: Math.round(qualKm * 338), avgHr: 158
+          });
+          runs.push({
+            id: `demo_l_${w}`, date: toISO(dLong), name: 'Langer Lauf GA1',
+            distance: +longKm.toFixed(1), movingTime: Math.round(longKm * 378), avgHr: 149
+          });
+          if (easyKm > 0) {
+            const dEasy = new Date(today); dEasy.setDate(today.getDate() - w * 7 - 6);
+            runs.push({
+              id: `demo_e_${w}`, date: toISO(dEasy), name: 'Lockerer Lauf',
+              distance: easyKm, movingTime: Math.round(easyKm * 382), avgHr: 143
+            });
+          }
+        }
+        return runs.sort((a, b) => a.date.localeCompare(b.date));
       }
 
-      // --- SICHERER SPEICHER (localStorage mit In-Memory Fallback) ---
-      const SafeStore = (() => {
-        let mem = null;
-        return {
-          get(k) {
-            try { return window.localStorage.getItem(k); } catch { return mem; }
-          },
-          set(k, v) {
-            mem = v;
-            try { window.localStorage.setItem(k, v); } catch {}
-          }
-        };
-      })();
-
+      // --- STATE ---
       function defaultState() {
         return {
           isDemo: true,
           icu: { apiKey: '', athleteId: '0', lastSync: null },
+          schedule: ['rest', 'easy', 'rest', 'quality', 'strength', 'rest', 'long'],
+          poolMode: false,
+          weekOverrides: {},
+          checked: {},
           runs: buildDemoRuns(),
-          wellness: buildDemoWellness(),
-          logs: ['App gestartet (Demo-Daten aktiv).']
+          wellness: buildDemoWellness()
         };
       }
 
       function loadState() {
         try {
-          const raw = SafeStore.get(STORAGE_KEY);
+          const raw = window.localStorage.getItem(STORAGE_KEY);
           if (!raw) return defaultState();
           const parsed = JSON.parse(raw);
           return {
@@ -1024,19 +1178,14 @@
 
       let state = loadState();
       let isSyncing = false;
+      let formDays = 60;
+      let visibleSeries = { ctl: true, atl: true, tsb: true };
+      let scrubbedIdx = null; // Index im aktuell angezeigten Formkurven-Slice
 
       function saveState() {
-        SafeStore.set(STORAGE_KEY, JSON.stringify(state));
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
       }
 
-      function addLog(msg) {
-        const ts = new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-        state.logs = [`[${ts}] ${msg}`, ...(state.logs || [])].slice(0, 12);
-        const logEl = document.getElementById('diag-log');
-        if (logEl) logEl.innerHTML = state.logs.map(l => `<div>${l}</div>`).join('');
-      }
-
-      // --- FORMATIERUNG ---
       function fmtPace(secPerKm) {
         if (!secPerKm || !isFinite(secPerKm) || secPerKm <= 0) return '--:--';
         const m = Math.floor(secPerKm / 60);
@@ -1051,83 +1200,45 @@
         const rem = s % 60;
         return h > 0 ? `${h}:${String(m).padStart(2, '0')}:${String(rem).padStart(2, '0')}` : `${m}:${String(rem).padStart(2, '0')}`;
       }
-      function parseTimeSec(str) {
-        const parts = String(str || '').trim().split(':').map(Number);
-        if (parts.some(isNaN)) return 0;
-        if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
-        if (parts.length === 2) return parts[0] * 60 + parts[1];
-        return 0;
-      }
       function toast(msg, type = 'info') {
         const box = document.getElementById('toast-box');
         const el = document.createElement('div');
         el.className = `toast ${type}`;
         el.textContent = msg;
         box.appendChild(el);
-        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3500);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 0.25s'; setTimeout(() => el.remove(), 260); }, 3200);
       }
 
       // =========================================================================
-      // ECHTE INTERVALS.ICU API v1 ANBINDUNG (PARALLEL PROMISE.ALL)
+      // INTERVALS.ICU API v1 SYNC (180T ACTIVITIES + 90T WELLNESS)
       // =========================================================================
-      function setHeaderStatus(mode, text) {
-        const badge = document.getElementById('hdr-status-badge');
-        const ico = document.getElementById('hdr-refresh-ico');
-        const tabBadge = document.getElementById('sync-tab-badge');
-        badge.classList.remove('live', 'err');
-        ico.classList.remove('spin');
-
-        if (mode === 'loading') {
-          ico.classList.add('spin');
-          badge.textContent = 'Synchronisiere...';
-          tabBadge.className = 'badge badge-cyan';
-          tabBadge.textContent = 'Lädt...';
-        } else if (mode === 'live') {
-          badge.classList.add('live');
-          badge.textContent = text || 'Live: Intervals.icu';
-          tabBadge.className = 'badge badge-emerald';
-          tabBadge.textContent = 'Verbunden ✓';
-        } else if (mode === 'err') {
-          badge.classList.add('err');
-          badge.textContent = text || 'Sync-Fehler';
-          tabBadge.className = 'badge badge-rose';
-          tabBadge.textContent = 'Fehler';
-        } else {
-          badge.textContent = 'Demo-Daten';
-          tabBadge.className = 'badge badge-amber';
-          tabBadge.textContent = 'Nicht verbunden';
-        }
-      }
-
       async function syncIntervalsIcu(silent = false) {
         if (isSyncing) return;
         const apiKey = (state.icu.apiKey || '').trim();
         const athleteId = (state.icu.athleteId || '0').trim() || '0';
-
         if (!apiKey) {
-          setHeaderStatus('demo');
-          if (!silent) toast('Bitte zuerst deinen Intervals.icu API-Schlüssel im Tab Sync eintragen.', 'err');
+          if (!silent) toast('Bitte zuerst deinen Intervals.icu API-Key eingeben.', 'err');
           return;
         }
 
         isSyncing = true;
-        setHeaderStatus('loading');
-        addLog(`Starte Sync (Athlete ${athleteId})...`);
+        const statusEl = document.getElementById('hdr-status');
+        const syncBadge = document.getElementById('sync-status-badge');
+        statusEl.textContent = 'Synchronisiere...';
+        statusEl.className = 'badge badge-blue status-pill';
+        syncBadge.textContent = 'Lädt...';
+        syncBadge.className = 'badge badge-blue';
 
         const today = new Date();
         const d180 = new Date(today); d180.setDate(today.getDate() - 180);
-        const d60 = new Date(today); d60.setDate(today.getDate() - 60);
-        const newest = toISO(today);
-        const oldest180 = toISO(d180);
-        const oldest60 = toISO(d60);
-
+        const d90 = new Date(today); d90.setDate(today.getDate() - 90);
         const headers = {
           'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey),
           'Accept': 'application/json'
         };
 
-        const actUrl = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/activities?oldest=${oldest180}&newest=${newest}`;
-        const wellUrl = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/wellness?oldest=${oldest60}&newest=${newest}`;
+        const actUrl = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/activities?oldest=${toISO(d180)}`;
+        const wellUrl = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}/wellness?oldest=${toISO(d90)}`;
 
         try {
           const [actRes, wellRes] = await Promise.all([
@@ -1138,613 +1249,755 @@
           if (actRes.status === 401 || actRes.status === 403 || wellRes.status === 401 || wellRes.status === 403) {
             throw new Error('AUTH_401');
           }
-          if (!actRes.ok) throw new Error(`HTTP_ACT_${actRes.status}`);
-          if (!wellRes.ok) throw new Error(`HTTP_WELL_${wellRes.status}`);
+          if (!actRes.ok || !wellRes.ok) throw new Error(`HTTP_${actRes.status}_${wellRes.status}`);
 
-          const [activitiesRaw, wellnessRaw] = await Promise.all([actRes.json(), wellRes.json()]);
+          const [acts, wells] = await Promise.all([actRes.json(), wellRes.json()]);
 
-          // 1. Lauf-Aktivitäten filtern & normalisieren
-          const icuRuns = (Array.isArray(activitiesRaw) ? activitiesRaw : [])
-            .filter(a => {
-              const t = String(a.type || '');
-              return (t.includes('Run') || t === 'Treadmill') && (Number(a.distance) || 0) >= 300;
-            })
-            .map(a => {
-              const distKm = Math.round(((Number(a.distance) || 0) / 1000) * 100) / 100;
-              const movSec = Math.round(Number(a.moving_time) || Number(a.elapsed_time) || 0);
-              return {
-                id: 'icu_' + String(a.id),
-                date: String(a.start_date_local || a.start_date || '').slice(0, 10),
-                name: a.name || a.type || 'Lauf',
-                distance: distKm,
-                movingTime: movSec,
-                avgHr: a.average_heartrate != null ? Math.round(Number(a.average_heartrate)) : null,
-                maxHr: a.max_heartrate != null ? Math.round(Number(a.max_heartrate)) : null,
-                load: a.icu_training_load != null ? Math.round(Number(a.icu_training_load)) : null,
-                elevGain: a.total_elevation_gain != null ? Math.round(Number(a.total_elevation_gain)) : 0,
-                avgSpeed: a.average_speed != null ? Number(a.average_speed) : null,
-                source: 'Intervals.icu'
-              };
-            })
-            .filter(r => r.date && r.movingTime > 0);
+          const runs = (Array.isArray(acts) ? acts : [])
+            .filter(a => String(a.type || '').includes('Run') && (Number(a.distance) || 0) >= 300)
+            .map(a => ({
+              id: 'icu_' + a.id,
+              date: String(a.start_date_local || a.start_date || '').slice(0, 10),
+              name: a.name || a.type || 'Lauf',
+              distance: Math.round(((Number(a.distance) || 0) / 1000) * 100) / 100,
+              movingTime: Math.round(Number(a.moving_time) || Number(a.elapsed_time) || 0),
+              avgHr: a.average_heartrate ? Math.round(Number(a.average_heartrate)) : null
+            }))
+            .filter(r => r.date && r.movingTime > 0)
+            .sort((a, b) => a.date.localeCompare(b.date));
 
-          // Manuelle Läufe behalten, Demo-Läufe entfernen
-          const manualRuns = state.isDemo ? [] : state.runs.filter(r => r.source === 'Manuell');
-          state.runs = [...manualRuns, ...icuRuns].sort((a, b) => a.date.localeCompare(b.date));
-
-          // 2. Wellness-Daten normalisieren
-          const icuWell = (Array.isArray(wellnessRaw) ? wellnessRaw : [])
+          const wellness = (Array.isArray(wells) ? wells : [])
             .map(w => {
               const ctl = w.ctl != null ? +Number(w.ctl).toFixed(1) : null;
               const atl = w.atl != null ? +Number(w.atl).toFixed(1) : null;
-              const tsb = (ctl != null && atl != null) ? +(ctl - atl).toFixed(1) : null;
               return {
                 id: String(w.id || ''),
-                ctl, atl, tsb,
-                restingHR: w.restingHR != null && w.restingHR > 0 ? Math.round(Number(w.restingHR)) : null,
-                hrv: w.hrv != null && w.hrv > 0 ? Math.round(Number(w.hrv)) : null,
-                sleepSecs: w.sleepSecs != null && w.sleepSecs > 0 ? Math.round(Number(w.sleepSecs)) : null,
-                vo2max: w.vo2max != null && w.vo2max > 0 ? +Number(w.vo2max).toFixed(1) : null,
-                readiness: w.readiness != null && w.readiness > 0 ? Math.round(Number(w.readiness)) : null
+                ctl, atl,
+                tsb: (ctl != null && atl != null) ? +(ctl - atl).toFixed(1) : null,
+                hrv: w.hrv > 0 ? Math.round(Number(w.hrv)) : null,
+                restingHR: w.restingHR > 0 ? Math.round(Number(w.restingHR)) : null,
+                vo2max: w.vo2max > 0 ? +Number(w.vo2max).toFixed(1) : null
               };
             })
             .filter(w => w.id)
             .sort((a, b) => a.id.localeCompare(b.id));
 
-          if (icuWell.length) state.wellness = icuWell;
+          state.runs = runs;
+          if (wellness.length) state.wellness = wellness;
           state.isDemo = false;
           state.icu.lastSync = new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' });
-
-          addLog(`${icuRuns.length} Läufe und ${icuWell.length} Wellness-Tage erfolgreich geladen.`);
+          scrubbedIdx = null;
           saveState();
-          setHeaderStatus('live', 'Live: Intervals.icu');
           renderAll();
-
-          if (!silent) toast(`Sync erfolgreich: ${icuRuns.length} Läufe geladen!`, 'ok');
+          document.getElementById('sync-msg').textContent = `Erfolgreich synchronisiert: ${runs.length} Läufe & ${wellness.length} Wellness-Tage geladen.`;
+          if (!silent) toast(`Intervals.icu Sync erfolgreich (${runs.length} Läufe)!`, 'ok');
         } catch (err) {
-          console.error('Intervals Sync Error:', err);
-          setHeaderStatus('err', 'Sync-Fehler');
-          if (err.message === 'AUTH_401') {
-            addLog('Fehler 401: API-Schlüssel ungültig.');
-            if (!silent) toast('API-Schlüssel ungültig (401). Bitte im Tab Sync prüfen.', 'err');
-          } else {
-            addLog(`Netzwerkfehler: ${err.message}`);
-            if (!silent) toast('Netzwerkfehler – bitte Internetverbindung prüfen.', 'err');
-          }
-          saveState();
+          const msg = err.message === 'AUTH_401'
+            ? 'Ungültiger API-Key oder Athlete-ID (Fehler 401).'
+            : (!navigator.onLine ? 'Offline – keine Internetverbindung.' : `Verbindungsfehler (${err.message}).`);
+          document.getElementById('sync-msg').textContent = msg;
+          statusEl.textContent = 'Sync-Fehler';
+          statusEl.className = 'badge badge-rose status-pill';
+          syncBadge.textContent = 'Fehler';
+          syncBadge.className = 'badge badge-rose';
+          if (!silent) toast(msg, 'err');
         } finally {
           isSyncing = false;
         }
       }
 
       // =========================================================================
-      // RECHEN-ENGINE (NULL-SICHER FÜR INTERVALS.ICU)
+      // INTERAKTIVE FORMKURVE (CTL / ATL / TSB + FORMZONEN + SCRUBBING)
       // =========================================================================
-      function latestWellnessVal(list, key, fallback = null) {
-        for (let i = list.length - 1; i >= 0; i--) {
-          const v = list[i][key];
-          if (v !== null && v !== undefined && !isNaN(v)) return v;
-        }
-        return fallback;
-      }
+      function renderMiniFormChart(well) {
+        const el = document.getElementById('chart-form-mini');
+        const slice = well.filter(w => w.ctl != null && w.atl != null).slice(-30);
+        if (slice.length < 2) { el.innerHTML = '<div class="kpi-sub">Keine Formdaten vorhanden.</div>'; return; }
 
-      function computeAll() {
-        const runs = [...state.runs].sort((a, b) => a.date.localeCompare(b.date));
-        const well = [...state.wellness].sort((a, b) => a.id.localeCompare(b.id));
-
-        const ctl = latestWellnessVal(well, 'ctl', 28.0);
-        const atl = latestWellnessVal(well, 'atl', 26.0);
-        const tsb = +(ctl - atl).toFixed(1);
-        const vo2max = latestWellnessVal(well, 'vo2max', 47.4);
-        const hrv = latestWellnessVal(well, 'hrv', null);
-        const rhr = latestWellnessVal(well, 'restingHR', null);
-        const sleepSecs = latestWellnessVal(well, 'sleepSecs', null);
-        const icuReadiness = latestWellnessVal(well, 'readiness', null);
-
-        // HRV-Durchschnitt als Basis
-        const hrvVals = well.map(w => w.hrv).filter(v => v !== null);
-        const hrvBase = hrvVals.length ? Math.round(hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length) : 55;
-
-        // Letzter Lauf & Pausentage
-        const lastRun = runs.length ? runs[runs.length - 1] : null;
-        const today = new Date();
-        const daysSinceLast = lastRun
-          ? Math.max(0, Math.floor((today - new Date(lastRun.date + 'T12:00:00')) / 86400000))
-          : 3;
-
-        // Readiness (0-100)
-        let readiness = 74;
-        readiness += tsb >= 0 ? 12 : tsb >= -10 ? 4 : -10;
-        if (hrv !== null) readiness += (hrv >= hrvBase - 2 ? 7 : -8);
-        if (daysSinceLast >= 2) readiness += 5;
-        else if (daysSinceLast === 0) readiness -= 12;
-        if (icuReadiness !== null) readiness = Math.round(readiness * 0.65 + Math.min(100, icuReadiness) * 0.35);
-        readiness = Math.max(25, Math.min(98, Math.round(readiness)));
-
-        // Wochenkilometer (letzte 12 Kalenderwochen)
-        const wkMap = {};
-        runs.forEach(r => {
-          const d = new Date(r.date + 'T12:00:00');
-          const dow = (d.getDay() + 6) % 7;
-          d.setDate(d.getDate() - dow);
-          const key = toISO(d);
-          if (!wkMap[key]) wkMap[key] = { km: 0, label: `${d.getDate()}.${d.getMonth() + 1}.` };
-          wkMap[key].km += r.distance;
-        });
-        const weekly12 = Object.keys(wkMap).sort().slice(-12).map(k => ({ label: wkMap[k].label, km: +wkMap[k].km.toFixed(1) }));
-        const currentWkKm = weekly12.length ? weekly12[weekly12.length - 1].km : 0;
-        const totalKm = runs.reduce((s, r) => s + r.distance, 0);
-        const totalSec = runs.reduce((s, r) => s + r.movingTime, 0);
-        const avgPace = totalKm > 0 ? totalSec / totalKm : 350;
-        const longestRun = runs.reduce((m, r) => Math.max(m, r.distance), 0);
-
-        // Riegel-Prognose (beste aktuelle Läufe >= 5 km + CTL-Faktor)
-        const eligible = runs.filter(r => r.distance >= 5);
-        let bestRef = eligible[0] || lastRun || { distance: 10, movingTime: 3420, date: toISO(today), name: 'Referenz' };
-        let bestEst = Infinity;
-        eligible.forEach(r => {
-          const est = r.movingTime * Math.pow(MARATHON_KM / r.distance, 1.06);
-          if (est < bestEst) { bestEst = est; bestRef = r; }
-        });
-        const rawPred = bestRef.movingTime * Math.pow(MARATHON_KM / bestRef.distance, 1.06);
-        const ctlAdj = ctl >= 38 ? -120 : ctl >= 30 ? 0 : 180;
-        const longAdj = longestRun >= 28 ? 0 : longestRun >= 20 ? 150 : 320;
-        const predSec = Math.max(10800, Math.min(20400, Math.round(rawPred + ctlAdj + longAdj)));
-        const predPace = predSec / MARATHON_KM;
-        const diffSec = predSec - TARGET_SEC;
-
-        // Tagesempfehlung (2x/Woche: Mi = Qualität, So = Long Run)
-        const dowToday = today.getDay();
-        const todayIso = toISO(today);
-        const ranToday = lastRun && lastRun.date === todayIso;
-        let rec;
-        if (ranToday) {
-          rec = {
-            kicker: 'Heutiger Lauf erledigt ✓',
-            title: `${lastRun.name} (${lastRun.distance} km)`,
-            sub: `${fmtHMS(lastRun.movingTime)} · ${fmtPace(lastRun.movingTime / lastRun.distance)} /km`,
-            dist: `${lastRun.distance} km`,
-            pace: `${fmtPace(lastRun.movingTime / lastRun.distance)} /km`,
-            zone: lastRun.avgHr ? `Ø ${lastRun.avgHr} bpm` : 'Erledigt',
-            reason: `Super! Dein heutiger Lauf wurde erkannt. Jetzt Fokus auf Elektrolyte, Kohlenhydrate & Schlaf. Deine aktuelle Form (TSB) liegt bei ${tsb >= 0 ? '+' : ''}${tsb}.`,
-            nextTitle: dowToday === 0 ? 'Mittwoch: Qualität / Marathon-Pace (10–11 km)' : 'Sonntag: Langer Dauerlauf (GA1)',
-            nextDesc: 'Mindestens 2 Ruhetage dazwischen einhalten.'
-          };
-        } else if (dowToday === 3 || (daysSinceLast >= 3 && dowToday !== 0)) {
-          const tired = tsb < -12 || readiness < 58;
-          rec = {
-            kicker: 'Qualitätseinheit (2×/Woche)',
-            title: tired ? 'Lockerer Dauerlauf (angepasst)' : 'Tempo / Marathon-Pace Block',
-            sub: tired ? '8 km locker · Regeneration im Fokus' : '10 km inkl. 6 km @ 5:41 min/km',
-            dist: tired ? '8,0 km' : '10,0 km',
-            pace: tired ? '6:15 – 6:40 /km' : '5:35 – 5:45 /km',
-            zone: tired ? 'GA1 (Zone 2)' : 'Marathon-Pace (Z3)',
-            reason: tired
-              ? `Deine Ermüdung ist erhöht (TSB ${tsb}, Readiness ${readiness}). Tempo heute drosseln, um Verletzungen zu vermeiden.`
-              : `Gute Frische (TSB ${tsb >= 0 ? '+' : ''}${tsb}, Readiness ${readiness}). Optimaler Tag, um dein Wien-Zieltempo (5:41/km) zu festigen.`,
-            nextTitle: 'Sonntag: Langer Lauf (GA1 · 6:15–6:45/km)',
-            nextDesc: `Ziel: ca. ${Math.min(32, Math.max(16, Math.round(longestRun + 1)))} km entspannt aufbauen.`
-          };
-        } else if (dowToday === 0) {
-          const targetLong = Math.min(32, Math.max(16, Math.round(longestRun + 1)));
-          rec = {
-            kicker: 'Langer Lauf (Long Run)',
-            title: `GA1 Long Run (${targetLong} km)`,
-            sub: 'Ruhiges Grundlagentempo · Fettstoffwechsel',
-            dist: `${targetLong} km`,
-            pace: '6:15 – 6:45 /km',
-            zone: 'GA1 (Zone 2)',
-            reason: `Herzstück deiner Sub-4:00-Vorbereitung. Bei TSB ${tsb >= 0 ? '+' : ''}${tsb} und Readiness ${readiness}/100 bist du bereit für die lange Distanz. Ab 75 Min. Gel + Wasser testen.`,
-            nextTitle: 'Mittwoch: Qualität / Schwelle (9–11 km)',
-            nextDesc: '2 Ruhetage (Mo & Di) für volle Regeneration.'
-          };
-        } else {
-          rec = {
-            kicker: 'Tagesempfehlung Heute',
-            title: 'Ruhetag / Mobility',
-            sub: 'Aktive Regeneration für Superkompensation',
-            dist: '0 km (Pause)',
-            pace: 'Kein Lauf',
-            zone: 'Regeneration',
-            reason: `Bei 2 Laufeinheiten pro Woche wächst deine Fitness an den Ruhetagen. Aktuelle Form: TSB ${tsb >= 0 ? '+' : ''}${tsb}, Readiness ${readiness}/100.`,
-            nextTitle: dowToday < 3 ? 'Mittwoch: Qualität / Marathon-Pace' : 'Sonntag: Langer Lauf (GA1)',
-            nextDesc: '15 Min. Hüft-/Waden-Mobility & ausreichend Schlaf.'
-          };
-        }
-
-        // Aktuelle Trainingswoche (1-16)
-        const diffDaysPlan = Math.floor((today - PLAN_START) / 86400000);
-        const currentPlanWeek = Math.max(1, Math.min(16, Math.floor(diffDaysPlan / 7) + 1));
-
-        return {
-          runs, well, ctl, atl, tsb, vo2max, hrv, hrvBase, rhr, sleepSecs,
-          lastRun, readiness, weekly12, currentWkKm, totalKm, avgPace, longestRun,
-          bestRef, predSec, predPace, diffSec, rec, currentPlanWeek
-        };
-      }
-
-      // =========================================================================
-      // INLINE-SVG DIAGRAMME (KEINE EXTERNEN BIBLIOTHEKEN)
-      // =========================================================================
-      function renderFormChart(well) {
-        const el = document.getElementById('chart-form');
-        const slice = well.slice(-42).filter(w => w.ctl !== null && w.atl !== null);
-        if (slice.length < 2) { el.innerHTML = '<div class="kpi-sub">Noch zu wenige Wellness-Daten für die Formkurve.</div>'; return; }
-
-        const W = 540, H = 195, p = { t: 14, r: 14, b: 24, l: 32 };
+        const W = 540, H = 135, p = { t: 10, r: 10, b: 18, l: 28 };
         const iw = W - p.l - p.r, ih = H - p.t - p.b;
         const vals = slice.flatMap(s => [s.ctl, s.atl, s.tsb]);
-        const minV = Math.min(-15, Math.floor(Math.min(...vals) / 5) * 5);
-        const maxV = Math.max(40, Math.ceil(Math.max(...vals) / 5) * 5);
+        const minV = Math.min(-20, Math.floor(Math.min(...vals) / 10) * 10);
+        const maxV = Math.max(45, Math.ceil(Math.max(...vals) / 10) * 10);
         const x = i => p.l + (i / (slice.length - 1)) * iw;
         const y = v => p.t + ih - ((v - minV) / (maxV - minV)) * ih;
         const poly = k => slice.map((s, i) => `${x(i).toFixed(1)},${y(s[k]).toFixed(1)}`).join(' ');
 
-        const ticks = [minV, 0, Math.round(maxV / 2), maxV];
-        const grid = ticks.map(t => `<line x1="${p.l}" y1="${y(t)}" x2="${W - p.r}" y2="${y(t)}" stroke="#1e293b" stroke-dasharray="${t === 0 ? '4,3' : '0'}"/><text x="${p.l - 5}" y="${y(t) + 3}" fill="#64748b" font-size="10" text-anchor="end">${t}</text>`).join('');
-        const idxs = [0, Math.floor(slice.length / 3), Math.floor((slice.length * 2) / 3), slice.length - 1];
-        const xLbl = idxs.map(i => `<text x="${x(i)}" y="${H - 5}" fill="#64748b" font-size="10" text-anchor="middle">${slice[i].id.slice(5)}</text>`).join('');
-
         el.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
-            ${grid}
-            <polyline fill="none" stroke="#10b981" stroke-width="2" points="${poly('tsb')}"/>
-            <polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${poly('atl')}"/>
-            <polyline fill="none" stroke="#38bdf8" stroke-width="2.6" points="${poly('ctl')}"/>
-            ${xLbl}
-          </svg>
-          <div class="legend">
-            <span class="legend-item"><span class="dot" style="background:#38bdf8"></span>CTL (Fitness)</span>
-            <span class="legend-item"><span class="dot" style="background:#f59e0b"></span>ATL (Ermüdung)</span>
-            <span class="legend-item"><span class="dot" style="background:#10b981"></span>TSB (Form)</span>
-          </div>`;
+            <line x1="${p.l}" y1="${y(0).toFixed(1)}" x2="${W - p.r}" y2="${y(0).toFixed(1)}" stroke="#2e4063" stroke-dasharray="4,3"/>
+            <text x="${p.l - 5}" y="${(y(0) + 3).toFixed(1)}" fill="#64748b" font-size="9" text-anchor="end">0</text>
+            <text x="${p.l - 5}" y="${(p.t + 6).toFixed(1)}" fill="#64748b" font-size="9" text-anchor="end">${maxV}</text>
+            <polyline fill="none" stroke="#22c55e" stroke-width="2" points="${poly('tsb')}"/>
+            <polyline fill="none" stroke="#d946ef" stroke-width="2" points="${poly('atl')}"/>
+            <polyline fill="none" stroke="#38bdf8" stroke-width="2.5" points="${poly('ctl')}"/>
+            <text x="${p.l}" y="${H - 3}" fill="#64748b" font-size="9">${fmtDateShort(slice[0].id)}</text>
+            <text x="${W - p.r}" y="${H - 3}" fill="#64748b" font-size="9" text-anchor="end">${fmtDateShort(slice[slice.length - 1].id)}</text>
+          </svg>`;
       }
 
-      function renderHrvChart(well) {
-        const el = document.getElementById('chart-hrv');
-        const slice = well.slice(-30);
-        const hrvPts = slice.map((w, i) => w.hrv !== null ? { i, v: w.hrv } : null).filter(Boolean);
-        const rhrPts = slice.map((w, i) => w.restingHR !== null ? { i, v: w.restingHR } : null).filter(Boolean);
-        if (hrvPts.length < 2 && rhrPts.length < 2) {
-          el.innerHTML = '<div class="kpi-sub">Keine HRV- oder Ruhe-HF-Daten in den letzten 30 Tagen.</div>';
+      function updateScrubBox(pt) {
+        if (!pt) return;
+        const zone = getTsbZone(pt.tsb);
+        document.getElementById('sc-date').textContent = `${fmtDateShort(pt.id)}${pt.id.slice(0, 4)}`;
+        const zEl = document.getElementById('sc-zone');
+        zEl.textContent = zone.label;
+        zEl.style.color = zone.color;
+        document.getElementById('sc-ctl').textContent = pt.ctl.toFixed(1);
+        document.getElementById('sc-atl').textContent = pt.atl.toFixed(1);
+        const tsbEl = document.getElementById('sc-tsb');
+        tsbEl.textContent = `${pt.tsb >= 0 ? '+' : ''}${pt.tsb.toFixed(1)}`;
+        tsbEl.style.color = zone.color;
+      }
+
+      function renderMainFormChart(well) {
+        const container = document.getElementById('chart-form-main');
+        const slice = well.filter(w => w.ctl != null && w.atl != null).slice(-formDays);
+        if (slice.length < 2) {
+          container.innerHTML = '<div class="kpi-sub">Noch nicht genügend Wellness-Daten vorhanden.</div>';
           return;
         }
 
-        const W = 540, H = 195, p = { t: 14, r: 14, b: 24, l: 32 };
+        const W = 560, H = 240, p = { t: 14, r: 12, b: 24, l: 34 };
+        const iw = W - p.l - p.r, ih = H - p.t - p.b;
+
+        const activeVals = [];
+        if (visibleSeries.ctl) slice.forEach(s => activeVals.push(s.ctl));
+        if (visibleSeries.atl) slice.forEach(s => activeVals.push(s.atl));
+        if (visibleSeries.tsb) slice.forEach(s => activeVals.push(s.tsb));
+        if (!activeVals.length) activeVals.push(0, 40);
+
+        const minV = Math.min(-32, Math.floor(Math.min(...activeVals) / 10) * 10);
+        const maxV = Math.max(30, Math.ceil(Math.max(...activeVals) / 10) * 10);
+        const clampY = v => Math.max(p.t, Math.min(p.t + ih, p.t + ih - ((v - minV) / (maxV - minV)) * ih));
+        const x = i => p.l + (i / (slice.length - 1)) * iw;
+        const y = v => p.t + ih - ((v - minV) / (maxV - minV)) * ih;
+        const poly = k => slice.map((s, i) => `${x(i).toFixed(1)},${y(s[k]).toFixed(1)}`).join(' ');
+
+        // Farbige TSB-Formzonen im Hintergrund
+        const zoneBand = (topV, botV, fill) => {
+          const y1 = clampY(topV), y2 = clampY(botV);
+          const h = Math.max(0, y2 - y1);
+          return h > 0 ? `<rect x="${p.l}" y="${y1.toFixed(1)}" width="${iw}" height="${h.toFixed(1)}" fill="${fill}"/>` : '';
+        };
+        const bands = [
+          zoneBand(25, 5, 'rgba(34, 197, 94, 0.11)'),     // Frisch / Taper (+5 bis +25)
+          zoneBand(5, -10, 'rgba(56, 189, 248, 0.09)'),   // Optimal (-10 bis +5)
+          zoneBand(-10, -30, 'rgba(245, 158, 11, 0.09)'), // Aufbau (-10 bis -30)
+          zoneBand(-30, minV, 'rgba(244, 63, 94, 0.13)')  // Überlastung (< -30)
+        ].join('');
+
+        // Y-Grid
+        const ticks = [minV, -20, 0, 20, maxV].filter((v, i, a) => a.indexOf(v) === i && v >= minV && v <= maxV);
+        const grid = ticks.map(t => `
+          <line x1="${p.l}" y1="${y(t).toFixed(1)}" x2="${W - p.r}" y2="${y(t).toFixed(1)}" stroke="${t === 0 ? '#475569' : '#1d2942'}" stroke-dasharray="${t === 0 ? '4,3' : '0'}"/>
+          <text x="${p.l - 6}" y="${(y(t) + 3).toFixed(1)}" fill="#64748b" font-size="9.5" text-anchor="end">${t}</text>`).join('');
+
+        // X-Labels
+        const xIdxs = [0, Math.floor(slice.length / 3), Math.floor((slice.length * 2) / 3), slice.length - 1];
+        const xLabels = xIdxs.map(i => `<text x="${x(i).toFixed(1)}" y="${H - 5}" fill="#64748b" font-size="9.5" text-anchor="middle">${fmtDateShort(slice[i].id)}</text>`).join('');
+
+        const activeIdx = (scrubbedIdx !== null && scrubbedIdx < slice.length) ? scrubbedIdx : slice.length - 1;
+        const pt = slice[activeIdx];
+        const cx = x(activeIdx);
+
+        container.innerHTML = `
+          <svg viewBox="0 0 ${W} ${H}" class="chart-svg" id="svg-form-main">
+            ${bands}
+            ${grid}
+            ${visibleSeries.tsb ? `<polyline fill="none" stroke="#22c55e" stroke-width="2.1" points="${poly('tsb')}"/>` : ''}
+            ${visibleSeries.atl ? `<polyline fill="none" stroke="#d946ef" stroke-width="2.1" points="${poly('atl')}"/>` : ''}
+            ${visibleSeries.ctl ? `<polyline fill="none" stroke="#38bdf8" stroke-width="2.8" points="${poly('ctl')}"/>` : ''}
+            <!-- Interaktive Hilfslinie & Punkte -->
+            <line id="form-crosshair" x1="${cx.toFixed(1)}" y1="${p.t}" x2="${cx.toFixed(1)}" y2="${p.t + ih}" stroke="#e2e8f0" stroke-width="1.2" stroke-dasharray="3,3"/>
+            ${visibleSeries.ctl ? `<circle id="dot-ctl" cx="${cx.toFixed(1)}" cy="${y(pt.ctl).toFixed(1)}" r="4.5" fill="#38bdf8" stroke="#080d1a" stroke-width="1.8"/>` : ''}
+            ${visibleSeries.atl ? `<circle id="dot-atl" cx="${cx.toFixed(1)}" cy="${y(pt.atl).toFixed(1)}" r="4.5" fill="#d946ef" stroke="#080d1a" stroke-width="1.8"/>` : ''}
+            ${visibleSeries.tsb ? `<circle id="dot-tsb" cx="${cx.toFixed(1)}" cy="${y(pt.tsb).toFixed(1)}" r="4.5" fill="#22c55e" stroke="#080d1a" stroke-width="1.8"/>` : ''}
+            ${xLabels}
+          </svg>`;
+
+        updateScrubBox(pt);
+
+        // Interaktive Touch- & Maus-Abfrage
+        const svg = document.getElementById('svg-form-main');
+        const handlePointer = (clientX) => {
+          const rect = svg.getBoundingClientRect();
+          const relX = ((clientX - rect.left) / rect.width) * W;
+          const norm = Math.max(0, Math.min(1, (relX - p.l) / iw));
+          const idx = Math.round(norm * (slice.length - 1));
+          scrubbedIdx = idx;
+          const cur = slice[idx];
+          const nx = x(idx).toFixed(1);
+          const ch = document.getElementById('form-crosshair');
+          if (ch) { ch.setAttribute('x1', nx); ch.setAttribute('x2', nx); }
+          const dCtl = document.getElementById('dot-ctl');
+          if (dCtl) { dCtl.setAttribute('cx', nx); dCtl.setAttribute('cy', y(cur.ctl).toFixed(1)); }
+          const dAtl = document.getElementById('dot-atl');
+          if (dAtl) { dAtl.setAttribute('cx', nx); dAtl.setAttribute('cy', y(cur.atl).toFixed(1)); }
+          const dTsb = document.getElementById('dot-tsb');
+          if (dTsb) { dTsb.setAttribute('cx', nx); dTsb.setAttribute('cy', y(cur.tsb).toFixed(1)); }
+          updateScrubBox(cur);
+        };
+
+        svg.onpointerdown = e => { svg.setPointerCapture(e.pointerId); handlePointer(e.clientX); };
+        svg.onpointermove = e => { if (e.buttons > 0 || e.pointerType === 'mouse') handlePointer(e.clientX); };
+      }
+
+      // =========================================================================
+      // 12-WOCHEN-KILOMETER & HRV/RUHEPULS DIAGRAMME
+      // =========================================================================
+      function render12WeekKmChart(runs) {
+        const el = document.getElementById('chart-12w-km');
+        const today = new Date();
+        const mondayThisWeek = new Date(today);
+        mondayThisWeek.setDate(today.getDate() - getMondayIndex(today));
+        mondayThisWeek.setHours(0, 0, 0, 0);
+
+        const buckets = [];
+        for (let w = 11; w >= 0; w--) {
+          const start = new Date(mondayThisWeek);
+          start.setDate(mondayThisWeek.getDate() - w * 7);
+          const end = new Date(start);
+          end.setDate(start.getDate() + 6);
+          const sIso = toISO(start), eIso = toISO(end);
+          const km = runs.filter(r => r.date >= sIso && r.date <= eIso).reduce((sum, r) => sum + r.distance, 0);
+          buckets.push({ label: `${start.getDate()}.${start.getMonth() + 1}.`, km: +km.toFixed(1) });
+        }
+
+        const avg = buckets.reduce((a, b) => a + b.km, 0) / 12;
+        document.getElementById('fm-12w-avg').textContent = `Ø ${avg.toFixed(1)} km/Wo`;
+
+        const W = 560, H = 175, p = { t: 18, r: 8, b: 22, l: 28 };
+        const iw = W - p.l - p.r, ih = H - p.t - p.b;
+        const maxKm = Math.max(30, ...buckets.map(b => b.km)) + 5;
+        const step = iw / buckets.length;
+        const bw = step * 0.62;
+        const y = v => p.t + ih - (v / maxKm) * ih;
+
+        const bars = buckets.map((b, i) => {
+          const bx = p.l + i * step + (step - bw) / 2;
+          const bh = Math.max(2, ih - (y(b.km) - p.t));
+          const isLast = i === buckets.length - 1;
+          return `
+            <rect x="${bx.toFixed(1)}" y="${y(b.km).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="${isLast ? '#22c55e' : '#38bdf8'}" opacity="${isLast ? '1' : '0.82'}"/>
+            <text x="${(bx + bw / 2).toFixed(1)}" y="${(y(b.km) - 4).toFixed(1)}" fill="#e2e8f0" font-size="8.5" text-anchor="middle">${b.km > 0 ? Math.round(b.km) : ''}</text>
+            ${i % 2 === 0 || isLast ? `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 5}" fill="#64748b" font-size="8.5" text-anchor="middle">${b.label}</text>` : ''}`;
+        }).join('');
+
+        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg"><line x1="${p.l}" y1="${p.t + ih}" x2="${W - p.r}" y2="${p.t + ih}" stroke="#1d2942"/>${bars}</svg>`;
+      }
+
+      function renderHrvRhrChart(well) {
+        const el = document.getElementById('chart-hrv-rhr');
+        const slice = well.slice(-60);
+        const hrvPts = slice.map((w, i) => w.hrv != null ? { i, v: w.hrv } : null).filter(Boolean);
+        const rhrPts = slice.map((w, i) => w.restingHR != null ? { i, v: w.restingHR } : null).filter(Boolean);
+        if (hrvPts.length < 2 && rhrPts.length < 2) {
+          el.innerHTML = '<div class="kpi-sub">Keine HRV-/Ruhepuls-Daten vorhanden.</div>';
+          return;
+        }
+
+        const W = 540, H = 175, p = { t: 14, r: 14, b: 22, l: 30 };
         const iw = W - p.l - p.r, ih = H - p.t - p.b;
         const allV = [...hrvPts.map(a => a.v), ...rhrPts.map(a => a.v)];
-        const minV = Math.max(25, Math.floor(Math.min(...allV) / 5) * 5 - 5);
-        const maxV = Math.ceil(Math.max(...allV) / 5) * 5 + 5;
+        const minV = Math.max(25, Math.min(...allV) - 5);
+        const maxV = Math.max(...allV) + 5;
         const x = i => p.l + (i / Math.max(1, slice.length - 1)) * iw;
         const y = v => p.t + ih - ((v - minV) / Math.max(1, maxV - minV)) * ih;
 
         const hrvLine = hrvPts.map(pt => `${x(pt.i).toFixed(1)},${y(pt.v).toFixed(1)}`).join(' ');
         const rhrLine = rhrPts.map(pt => `${x(pt.i).toFixed(1)},${y(pt.v).toFixed(1)}`).join(' ');
-        const ticks = [minV, Math.round((minV + maxV) / 2), maxV];
-        const grid = ticks.map(t => `<line x1="${p.l}" y1="${y(t)}" x2="${W - p.r}" y2="${y(t)}" stroke="#1e293b"/><text x="${p.l - 5}" y="${y(t) + 3}" fill="#64748b" font-size="10" text-anchor="end">${t}</text>`).join('');
 
         el.innerHTML = `
           <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
-            ${grid}
-            ${hrvLine ? `<polyline fill="none" stroke="#10b981" stroke-width="2.4" points="${hrvLine}"/>` : ''}
-            ${rhrLine ? `<polyline fill="none" stroke="#f43f5e" stroke-width="2.2" points="${rhrLine}"/>` : ''}
-          </svg>
-          <div class="legend">
-            <span class="legend-item"><span class="dot" style="background:#10b981"></span>HRV (ms)</span>
-            <span class="legend-item"><span class="dot" style="background:#f43f5e"></span>Ruhe-HF (bpm)</span>
-          </div>`;
-      }
-
-      function renderWeeklyChart(weekly) {
-        const el = document.getElementById('chart-weekly');
-        if (!weekly.length) { el.innerHTML = '<div class="kpi-sub">Noch keine Läufe vorhanden.</div>'; return; }
-        const W = 540, H = 195, p = { t: 18, r: 10, b: 24, l: 28 };
-        const iw = W - p.l - p.r, ih = H - p.t - p.b;
-        const maxKm = Math.max(35, Math.ceil(Math.max(...weekly.map(w => w.km)) / 5) * 5);
-        const step = iw / weekly.length;
-        const bw = step * 0.6;
-        const y = v => p.t + ih - (v / maxKm) * ih;
-
-        const bars = weekly.map((w, i) => {
-          const bx = p.l + i * step + (step - bw) / 2;
-          const bh = Math.max(3, ih - (y(w.km) - p.t));
-          return `
-            <rect x="${bx.toFixed(1)}" y="${y(w.km).toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="4" fill="#38bdf8"/>
-            <text x="${(bx + bw / 2).toFixed(1)}" y="${(y(w.km) - 5).toFixed(1)}" fill="#f8fafc" font-size="9.5" font-weight="700" text-anchor="middle">${w.km}</text>
-            <text x="${(bx + bw / 2).toFixed(1)}" y="${H - 5}" fill="#64748b" font-size="9" text-anchor="middle">${w.label}</text>`;
-        }).join('');
-
-        el.innerHTML = `<svg viewBox="0 0 ${W} ${H}" class="chart-svg"><line x1="${p.l}" y1="${p.t + ih}" x2="${W - p.r}" y2="${p.t + ih}" stroke="#1e293b"/>${bars}</svg>`;
-      }
-
-      function renderPaceChart(runs) {
-        const el = document.getElementById('chart-pace');
-        const slice = runs.slice(-14).filter(r => r.distance > 0 && r.movingTime > 0);
-        if (slice.length < 2) { el.innerHTML = '<div class="kpi-sub">Noch zu wenige Läufe für den Pace-Trend.</div>'; return; }
-
-        const W = 540, H = 195, p = { t: 16, r: 14, b: 24, l: 38 };
-        const iw = W - p.l - p.r, ih = H - p.t - p.b;
-        const paces = slice.map(r => r.movingTime / r.distance); // s/km
-        const minP = Math.min(310, Math.min(...paces) - 15);
-        const maxP = Math.max(410, Math.max(...paces) + 15);
-        const x = i => p.l + (i / (slice.length - 1)) * iw;
-        // Schneller (kleinere Sekunden) = weiter oben
-        const y = s => p.t + ((s - minP) / Math.max(1, maxP - minP)) * ih;
-
-        const pts = paces.map((s, i) => `${x(i).toFixed(1)},${y(s).toFixed(1)}`).join(' ');
-        const yTarget = y(341); // 5:41 Zielpace
-        const dots = paces.map((s, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(s).toFixed(1)}" r="3.5" fill="#10b981" stroke="#0b1120" stroke-width="1.5"/>`).join('');
-
-        el.innerHTML = `
-          <svg viewBox="0 0 ${W} ${H}" class="chart-svg">
-            <line x1="${p.l}" y1="${yTarget.toFixed(1)}" x2="${W - p.r}" y2="${yTarget.toFixed(1)}" stroke="#38bdf8" stroke-dasharray="4,4"/>
-            <text x="${W - p.r}" y="${(yTarget - 4).toFixed(1)}" fill="#38bdf8" font-size="9.5" text-anchor="end">Ziel 5:41/km</text>
-            <text x="${p.l - 5}" y="${p.t + 5}" fill="#64748b" font-size="9.5" text-anchor="end">${fmtPace(minP)}</text>
-            <text x="${p.l - 5}" y="${p.t + ih}" fill="#64748b" font-size="9.5" text-anchor="end">${fmtPace(maxP)}</text>
-            <polyline fill="none" stroke="#10b981" stroke-width="2.4" points="${pts}"/>
-            ${dots}
+            <line x1="${p.l}" y1="${p.t + ih}" x2="${W - p.r}" y2="${p.t + ih}" stroke="#1d2942"/>
+            <text x="${p.l - 5}" y="${p.t + 6}" fill="#64748b" font-size="9" text-anchor="end">${maxV}</text>
+            <text x="${p.l - 5}" y="${p.t + ih}" fill="#64748b" font-size="9" text-anchor="end">${minV}</text>
+            ${rhrPts.length > 1 ? `<polyline fill="none" stroke="#f59e0b" stroke-width="2" points="${rhrLine}"/>` : ''}
+            ${hrvPts.length > 1 ? `<polyline fill="none" stroke="#22c55e" stroke-width="2.4" points="${hrvLine}"/>` : ''}
           </svg>`;
       }
 
       // =========================================================================
-      // RENDERING ALLER 7 BEREICHE
+      // FLEXIBLER 16-WOCHEN-PLAN (INDIVIDUELLE TRAININGSTAGE)
       // =========================================================================
-      function renderAll() {
-        const m = computeAll();
-
-        // Header Countdown
-        const daysLeft = Math.max(0, Math.ceil((RACE_DATE - new Date()) / 86400000));
-        const weeksLeft = Math.ceil(daysLeft / 7);
-        document.getElementById('hdr-countdown').textContent = `Noch ${daysLeft} Tage · ${weeksLeft} Wochen bis Wien`;
-        document.getElementById('ov-countdown-detail').textContent = `Noch ${daysLeft} Tage (${weeksLeft} Wochen) · 2 Einheiten/Woche`;
-
-        // 1. Übersicht
-        document.getElementById('ov-ready-num').textContent = m.readiness;
-        const ring = document.getElementById('ov-ready-ring');
-        ring.style.strokeDashoffset = (163.36 * (1 - m.readiness / 100)).toFixed(1);
-        ring.style.stroke = m.readiness >= 75 ? '#10b981' : m.readiness >= 55 ? '#f59e0b' : '#f43f5e';
-        document.getElementById('ov-daily-kicker').textContent = m.rec.kicker;
-        document.getElementById('ov-daily-title').textContent = m.rec.title;
-        document.getElementById('ov-daily-sub').textContent = m.rec.sub;
-
-        document.getElementById('ov-tsb').textContent = `${m.tsb >= 0 ? '+' : ''}${m.tsb}`;
-        document.getElementById('ov-tsb').style.color = m.tsb >= -5 ? 'var(--emerald)' : m.tsb >= -15 ? 'var(--amber)' : 'var(--rose)';
-        document.getElementById('ov-ctl-atl').textContent = `CTL ${m.ctl} · ATL ${m.atl}`;
-        document.getElementById('ov-vo2').textContent = m.vo2max !== null ? m.vo2max : '--';
-        document.getElementById('ov-hrv').textContent = m.hrv !== null ? `${m.hrv} ms` : '-- ms';
-        document.getElementById('ov-hrv-sub').textContent = m.hrv !== null ? `Basis: ${m.hrvBase} ms` : 'Kein Wert';
-        document.getElementById('ov-rhr').textContent = m.rhr !== null ? `${m.rhr} bpm` : '-- bpm';
-        document.getElementById('ov-sleep-sub').textContent = m.sleepSecs !== null ? `Schlaf: ${(m.sleepSecs / 3600).toFixed(1)} Std.` : 'Schlaf: --';
-        document.getElementById('ov-wk-km').textContent = `${m.currentWkKm} km`;
-        document.getElementById('ov-total-runs').textContent = `${m.runs.length} Läufe erfasst`;
-
-        if (m.lastRun) {
-          document.getElementById('ov-last-dist').textContent = `${m.lastRun.distance} km · ${fmtPace(m.lastRun.movingTime / m.lastRun.distance)}/km`;
-          document.getElementById('ov-last-meta').textContent = `${m.lastRun.date}${m.lastRun.avgHr ? ` · Ø ${m.lastRun.avgHr} bpm` : ''}`;
-        }
-
-        document.getElementById('ov-last5-body').innerHTML = [...m.runs].reverse().slice(0, 5).map(r => `
-          <tr>
-            <td>${r.date}</td>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.distance.toFixed(2)} km</td>
-            <td style="color: var(--cyan); font-weight: 700;">${fmtPace(r.movingTime / r.distance)} /km</td>
-            <td>${r.avgHr ? r.avgHr + ' bpm' : '--'}</td>
-          </tr>`).join('');
-
-        // 2. Empfehlung
-        document.getElementById('rec-date').textContent = new Date().toLocaleDateString('de-AT', { weekday: 'long', day: '2-digit', month: 'long', year: 'numeric' });
-        document.getElementById('rec-today-title').textContent = m.rec.title;
-        document.getElementById('rec-ready-badge').textContent = `Readiness: ${m.readiness}/100`;
-        document.getElementById('rec-dist').textContent = m.rec.dist;
-        document.getElementById('rec-pace').textContent = m.rec.pace;
-        document.getElementById('rec-zone').textContent = m.rec.zone;
-        document.getElementById('rec-reason').textContent = m.rec.reason;
-        document.getElementById('rec-next-title').textContent = m.rec.nextTitle;
-        document.getElementById('rec-next-desc').textContent = m.rec.nextDesc;
-
-        // 3. Fitness
-        document.getElementById('fit-ctl').textContent = m.ctl;
-        document.getElementById('fit-atl').textContent = m.atl;
-        document.getElementById('fit-tsb').textContent = `${m.tsb >= 0 ? '+' : ''}${m.tsb}`;
-        document.getElementById('fit-tsb').style.color = m.tsb >= -5 ? 'var(--emerald)' : m.tsb >= -15 ? 'var(--amber)' : 'var(--rose)';
-        document.getElementById('fit-tsb-interp').textContent = m.tsb > 5 ? 'Frisch / Topform' : m.tsb >= -10 ? 'Optimaler Aufbau' : 'Hohe Ermüdung';
-        document.getElementById('fit-source-badge').textContent = state.isDemo ? 'Demo' : 'Intervals.icu';
-        document.getElementById('fit-hrv-badge').textContent = m.hrv !== null ? `HRV: ${m.hrv} ms` : 'HRV: --';
-        renderFormChart(m.well);
-        renderHrvChart(m.well);
-
-        // 4. Prognose
-        document.getElementById('fc-time').textContent = fmtHMS(m.predSec);
-        document.getElementById('fc-pace').textContent = `${fmtPace(m.predPace)} min/km`;
-        const absD = Math.abs(m.diffSec);
-        document.getElementById('fc-diff').textContent = `${m.diffSec <= 0 ? '-' : '+'}${Math.floor(absD / 60)}:${String(absD % 60).padStart(2, '0')} Min.`;
-        document.getElementById('fc-diff').style.color = m.diffSec <= 0 ? 'var(--emerald)' : 'var(--amber)';
-        document.getElementById('fc-status-badge').textContent = m.diffSec <= 0 ? 'Sub-4:00 Kurs ✓' : 'Im Aufbau';
-        document.getElementById('fc-ref').textContent = `Ref: ${m.bestRef.distance} km (${m.bestRef.date})`;
-
-        // 5. Fortschritt
-        document.getElementById('prog-total-km').textContent = `Gesamt: ${m.totalKm.toFixed(1)} km`;
-        document.getElementById('prog-avg-pace').textContent = `Ø ${fmtPace(m.avgPace)} /km`;
-        document.getElementById('prog-runs-count').textContent = `${m.runs.length} Läufe`;
-        renderWeeklyChart(m.weekly12);
-        renderPaceChart(m.runs);
-        document.getElementById('prog-all-body').innerHTML = [...m.runs].reverse().map(r => `
-          <tr>
-            <td>${r.date}</td>
-            <td><strong>${r.name}</strong></td>
-            <td>${r.distance.toFixed(2)} km</td>
-            <td>${fmtHMS(r.movingTime)}</td>
-            <td style="color: var(--cyan); font-weight: 700;">${fmtPace(r.movingTime / r.distance)} /km</td>
-            <td>${r.avgHr ? r.avgHr + ' bpm' : '--'}</td>
-            <td>${r.load != null ? r.load : '--'}</td>
-          </tr>`).join('');
-
-        // 6. 16-Wochen-Plan
-        document.getElementById('plan-current-badge').textContent = `Aktuell: Woche ${m.currentPlanWeek} / 16`;
-        const planData = [
-          { w: 1,  p: 'Basis',     q: '9 km inkl. 4 km @ 5:41/km',       l: '16 km GA1 (6:20/km)' },
-          { w: 2,  p: 'Basis',     q: '9 km · 5×1000m @ 5:05/km',        l: '18 km GA1 (6:20/km)' },
-          { w: 3,  p: 'Basis',     q: '10 km inkl. 5 km @ 5:41/km',      l: '20 km GA1 (6:20/km)' },
-          { w: 4,  p: 'Entlast.',  q: '8 km locker + Steigerungen',      l: '15 km entspannt' },
-          { w: 5,  p: 'Aufbau',    q: '10 km · Tempo 25 Min. @ 5:20/km', l: '22 km GA1 (6:20/km)' },
-          { w: 6,  p: 'Aufbau',    q: '11 km inkl. 6 km @ 5:41/km',      l: '24 km GA1 + 1 Gel' },
-          { w: 7,  p: 'Aufbau',    q: '11 km · 6×1000m @ 5:00/km',       l: '26 km GA1 + 2 Gels' },
-          { w: 8,  p: 'Entlast.',  q: '9 km locker',                     l: '18 km entspannt' },
-          { w: 9,  p: 'Aufbau',    q: '12 km inkl. 8 km @ 5:41/km',      l: '27 km GA1 (6:15/km)' },
-          { w: 10, p: 'Aufbau',    q: '11 km · Schwelle 30 Min. @ 5:18', l: '24 km GA1' },
-          { w: 11, p: 'Peak',      q: '12 km inkl. 9 km @ 5:41/km',      l: '30 km Peak-Lauf' },
-          { w: 12, p: 'Peak',      q: '11 km · Tempo 30 Min. @ 5:15/km', l: '24 km inkl. 6 km MP' },
-          { w: 13, p: 'Peak',      q: '12 km inkl. 10 km @ 5:41/km',     l: '32 km Peak-Lauf' },
-          { w: 14, p: 'Tapering',  q: '10 km inkl. 5 km @ 5:41/km',      l: '20 km locker' },
-          { w: 15, p: 'Tapering',  q: '8 km inkl. 3 km @ 5:41/km',       l: '12 km locker' },
-          { w: 16, p: 'Race Week', q: '6 km lockeres Anschwitzen',       l: '18.04.2027: WIEN-MARATHON 42,2 km!' }
-        ];
-        document.getElementById('plan-list').innerHTML = planData.map(pw => {
-          const isCur = pw.w === m.currentPlanWeek;
-          return `
-            <div class="plan-week ${isCur ? 'current' : ''}">
-              <div class="flex-between" style="margin-bottom: 6px;">
-                <strong>Woche ${pw.w} ${isCur ? '· AKTUELL' : ''}</strong>
-                <span class="badge ${pw.p === 'Peak' ? 'badge-emerald' : pw.p === 'Tapering' || pw.p === 'Race Week' ? 'badge-amber' : 'badge-cyan'}">${pw.p}</span>
-              </div>
-              <div style="font-size: 0.81rem; color: #cbd5e1; display: flex; flex-direction: column; gap: 3px;">
-                <div><strong>Mi/Do (Qualität):</strong> ${pw.q}</div>
-                <div><strong>Sa/So (Long Run):</strong> ${pw.l}</div>
-              </div>
-            </div>`;
-        }).join('');
-
-        // 7. Sync-Tab Infos
-        document.getElementById('icu-key').value = state.icu.apiKey || '';
-        document.getElementById('icu-athlete').value = state.icu.athleteId || '0';
-        document.getElementById('sync-last-time').textContent = state.icu.lastSync ? `Letzter Sync: ${state.icu.lastSync} Uhr` : 'Noch nicht synchronisiert';
-        document.getElementById('sync-summary').textContent = state.isDemo
-          ? 'Aktuell werden Demo-Daten angezeigt.'
-          : `${m.runs.length} Läufe & ${m.well.length} Wellness-Tage aktiv geladen.`;
-        document.getElementById('diag-log').innerHTML = (state.logs || []).map(l => `<div>${l}</div>`).join('');
+      function getWeekSchedule(weekNum) {
+        const ov = state.weekOverrides[`w${weekNum}`];
+        return (ov && Array.isArray(ov) && ov.length === 7) ? [...ov] : [...state.schedule];
       }
 
-      // --- NAVIGATION ---
+      function computeWeekWorkouts(weekMeta) {
+        const sched = getWeekSchedule(weekMeta.w);
+        const runDays = [];
+        sched.forEach((t, idx) => { if (WORKOUT_TYPES[t] && WORKOUT_TYPES[t].isRun) runDays.push({ idx, type: t }); });
+
+        const count = runDays.length;
+        const scale = count <= 2 ? 0.72 : count === 3 ? 0.88 : count === 4 ? 1.0 : 1.08;
+        const totalKm = weekMeta.w === 16 ? 48 : Math.round(weekMeta.km * scale);
+
+        const longs = runDays.filter(d => d.type === 'long');
+        const quals = runDays.filter(d => d.type === 'quality');
+        const easys = runDays.filter(d => d.type === 'easy');
+
+        const kmMap = {};
+        if (weekMeta.w === 16) {
+          longs.forEach((d, i) => { kmMap[d.idx] = i === 0 ? 42.2 : 6; });
+          quals.forEach(d => { kmMap[d.idx] = 6; });
+          easys.forEach(d => { kmMap[d.idx] = 5; });
+          if (longs.length === 0 && runDays.length > 0) kmMap[runDays[runDays.length - 1].idx] = 42.2;
+        } else if (count > 0) {
+          let rem = totalKm;
+          if (longs.length > 0) {
+            const share = count <= 2 ? 0.62 : 0.38;
+            const eachLong = Math.min(32, Math.max(12, Math.round((totalKm * share) / longs.length)));
+            longs.forEach(d => { kmMap[d.idx] = eachLong; rem -= eachLong; });
+          }
+          if (quals.length > 0) {
+            const targetQ = easys.length === 0 ? Math.max(6, rem) : Math.round(totalKm * 0.24);
+            const eachQ = Math.max(6, Math.min(16, Math.round(targetQ / quals.length)));
+            quals.forEach(d => { kmMap[d.idx] = eachQ; rem -= eachQ; });
+          }
+          if (easys.length > 0) {
+            const eachE = Math.max(5, Math.round(Math.max(5 * easys.length, rem) / easys.length));
+            easys.forEach(d => { kmMap[d.idx] = eachE; });
+          }
+        }
+
+        const sumKm = Object.values(kmMap).reduce((a, b) => a + b, 0);
+        const workouts = sched.map((type, dayIdx) => {
+          const meta = WORKOUT_TYPES[type] || WORKOUT_TYPES.rest;
+          const km = kmMap[dayIdx] || 0;
+          let title = meta.label;
+          if (weekMeta.w === 16 && km === 42.2) title = 'WIEN-MARATHON RACE DAY (42,2 km)';
+          else if (type === 'quality') title = weekMeta.w % 2 === 1 ? `Marathon-Pace (${km} km)` : `Tempo / Intervalle (${km} km)`;
+          else if (type === 'long') title = `Langer Lauf (${km} km)`;
+          else if (type === 'easy') title = `Lockerer Lauf GA1 (${km} km)`;
+          return {
+            id: `w${weekMeta.w}_d${dayIdx}`, week: weekMeta.w, dayIdx, type, title, km,
+            pace: (weekMeta.w === 16 && km === 42.2) ? '5:41 /km (Ziel)' : meta.pace,
+            isRun: meta.isRun
+          };
+        });
+
+        return { totalKm: +sumKm.toFixed(1), workouts };
+      }
+
+      // =========================================================================
+      // MODAL: TAG ÄNDERN ODER TAUSCHEN
+      // =========================================================================
+      const modal = document.getElementById('day-modal');
+      function openDayTypeModal(dayIdx, weekNum) {
+        const arr = getWeekSchedule(weekNum);
+        const curType = arr[dayIdx];
+        document.getElementById('modal-title').textContent = `${DAY_LONG[dayIdx]} (Woche ${weekNum})`;
+        document.getElementById('modal-sub').textContent = 'Einheit für diesen Tag anpassen:';
+        const opts = document.getElementById('modal-options');
+        opts.innerHTML = Object.entries(WORKOUT_TYPES).map(([key, meta]) => `
+          <button type="button" class="type-option ${curType === key ? 'selected' : ''}" data-pick-type="${key}">
+            <span>${meta.label}</span><span class="badge ${meta.badge}">${meta.short}</span>
+          </button>`).join('');
+        opts.querySelectorAll('[data-pick-type]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            arr[dayIdx] = btn.dataset.pickType;
+            state.weekOverrides[`w${weekNum}`] = arr;
+            saveState(); modal.classList.add('hidden'); renderAll();
+            toast(`${DAY_LONG[dayIdx]} auf „${WORKOUT_TYPES[arr[dayIdx]].short}“ geändert.`, 'ok');
+          });
+        });
+        modal.classList.remove('hidden');
+      }
+
+      function openSwapDayModal(weekNum, fromDayIdx) {
+        const arr = getWeekSchedule(weekNum);
+        document.getElementById('modal-title').textContent = `Tag tauschen (Woche ${weekNum})`;
+        document.getElementById('modal-sub').textContent = `Verschiebe „${WORKOUT_TYPES[arr[fromDayIdx]].label}“ von ${DAY_LONG[fromDayIdx]} auf:`;
+        const opts = document.getElementById('modal-options');
+        opts.innerHTML = DAY_LONG.map((name, idx) => idx === fromDayIdx ? '' : `
+          <button type="button" class="type-option" data-swap-to="${idx}">
+            <span>${name}</span><span class="badge ${WORKOUT_TYPES[arr[idx]].badge}">aktuell: ${WORKOUT_TYPES[arr[idx]].short}</span>
+          </button>`).join('');
+        opts.querySelectorAll('[data-swap-to]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const toIdx = Number(btn.dataset.swapTo);
+            [arr[fromDayIdx], arr[toIdx]] = [arr[toIdx], arr[fromDayIdx]];
+            state.weekOverrides[`w${weekNum}`] = arr;
+            saveState(); modal.classList.add('hidden'); renderAll();
+            toast(`Getauscht: ${DAY_SHORT[fromDayIdx]} ↔ ${DAY_SHORT[toIdx]}.`, 'ok');
+          });
+        });
+        modal.classList.remove('hidden');
+      }
+
+      // =========================================================================
+      // PACE-RECHNER
+      // =========================================================================
+      function renderPaceCalc() {
+        const mins = Number(document.getElementById('pace-slider').value);
+        const sec = mins * 60;
+        const pace = sec / MARATHON_KM;
+        document.getElementById('pace-target-time').textContent = fmtHMS(sec);
+        document.getElementById('pace-target-pace').textContent = `${fmtPace(pace)} /km`;
+        document.getElementById('pace-target-speed').textContent = `${(MARATHON_KM / (mins / 60)).toFixed(2)} km/h`;
+
+        const zones = [
+          { name: 'GA1 / Locker', val: `${fmtPace(pace + 35)} – ${fmtPace(pace + 55)}`, color: 'var(--blue)' },
+          { name: 'Marathon-Pace (MP)', val: `${fmtPace(pace)} /km`, color: 'var(--green)' },
+          { name: 'Schwelle / Tempo', val: `${fmtPace(pace - 25)} – ${fmtPace(pace - 15)}`, color: 'var(--amber)' },
+          { name: 'Intervall (VO2max)', val: `${fmtPace(pace - 48)} – ${fmtPace(pace - 36)}`, color: 'var(--rose)' }
+        ];
+        document.getElementById('pace-zones-grid').innerHTML = zones.map(z => `
+          <div class="card-soft">
+            <div class="kpi-label">${z.name}</div>
+            <div style="font-size: 1.04rem; font-weight: 800; color: ${z.color}; margin-top: 3px;">${z.val}</div>
+          </div>`).join('');
+
+        const splits = [
+          { n: '5 km', k: 5 }, { n: '10 km', k: 10 }, { n: 'Halbmarathon', k: 21.0975 },
+          { n: '30 km', k: 30 }, { n: '35 km', k: 35 }, { n: 'Ziel Wien', k: MARATHON_KM, hi: true }
+        ];
+        document.getElementById('pace-splits-body').innerHTML = splits.map(s => `
+          <tr style="${s.hi ? 'background: rgba(34, 197, 94, 0.1); font-weight: 800;' : ''}">
+            <td>${s.n}</td><td>${s.k.toFixed(1)} km</td>
+            <td style="color: ${s.hi ? 'var(--green)' : 'var(--blue)'}; font-weight: 700;">${fmtHMS(sec * (s.k / MARATHON_KM))}</td>
+            <td>${fmtPace(pace)} /km</td>
+          </tr>`).join('');
+      }
+
+      // =========================================================================
+      // HAUPT-RENDERING
+      // =========================================================================
+      function latestVal(list, key, fb = null) {
+        for (let i = list.length - 1; i >= 0; i--) if (list[i][key] != null) return list[i][key];
+        return fb;
+      }
+
+      function renderAll() {
+        const today = new Date();
+        const todayIdx = getMondayIndex(today);
+        const daysLeft = Math.max(0, Math.ceil((RACE_DATE - today) / 86400000));
+        const curWeekNum = Math.max(1, Math.min(16, Math.floor((today - PLAN_START) / (7 * 86400000)) + 1));
+
+        const well = state.wellness;
+        const validCtl = well.filter(w => w.ctl != null && w.atl != null);
+        const latest = validCtl[validCtl.length - 1] || { ctl: 30, atl: 28, tsb: 2 };
+        const weekAgo = validCtl[Math.max(0, validCtl.length - 8)] || latest;
+        const rampRate = +(latest.ctl - weekAgo.ctl).toFixed(1);
+        const zone = getTsbZone(latest.tsb);
+
+        const vo2 = latestVal(well, 'vo2max', 47.8);
+        const hrv = latestVal(well, 'hrv', 59);
+        const rhr = latestVal(well, 'restingHR', 51);
+        const hrvVals = well.map(w => w.hrv).filter(v => v != null);
+        const hrvBase = hrvVals.length ? Math.round(hrvVals.reduce((a, b) => a + b, 0) / hrvVals.length) : 57;
+        const readiness = Math.max(25, Math.min(98, Math.round(78 + (latest.tsb >= 0 ? 10 : latest.tsb >= -10 ? 3 : -10) + (hrv >= hrvBase - 2 ? 6 : -7))));
+
+        // Header
+        document.getElementById('hdr-countdown').textContent = `Noch ${daysLeft} Tage bis 18. April 2027 · ${Math.ceil(daysLeft / 7)} Wochen`;
+        const stBadge = document.getElementById('hdr-status');
+        stBadge.textContent = state.isDemo ? 'Demo-Daten' : 'Live-Sync ✓';
+        stBadge.className = `badge ${state.isDemo ? 'badge-amber' : 'badge-green'} status-pill`;
+        const fzBadge = document.getElementById('hdr-form-zone');
+        fzBadge.textContent = `TSB ${latest.tsb >= 0 ? '+' : ''}${latest.tsb} · ${zone.label}`;
+        fzBadge.className = `badge ${zone.badge}`;
+
+        const runDaysCount = state.schedule.filter(t => WORKOUT_TYPES[t].isRun).length;
+        document.getElementById('hdr-days-summary').textContent = `${runDaysCount} Lauftage/Wo`;
+
+        // TAB 1: HEUTE
+        const curWeekData = computeWeekWorkouts(WEEKS_META[curWeekNum - 1]);
+        const todayWo = curWeekData.workouts[todayIdx];
+        document.getElementById('ov-ready-num').textContent = readiness;
+        const ring = document.getElementById('ov-ready-ring');
+        ring.style.strokeDashoffset = (175.93 * (1 - readiness / 100)).toFixed(1);
+        ring.style.stroke = readiness >= 75 ? '#22c55e' : readiness >= 55 ? '#f59e0b' : '#f43f5e';
+        document.getElementById('ov-today-kicker').textContent = `Heute (${DAY_LONG[todayIdx]}) · Woche ${curWeekNum}`;
+        document.getElementById('ov-today-title').textContent = todayWo.title;
+        document.getElementById('ov-today-meta').textContent = todayWo.isRun ? `${todayWo.km} km · Zielpace ${todayWo.pace}` : `${todayWo.pace} · Individuell geplant`;
+        document.getElementById('ov-today-reason').textContent = `Aktuelle Formzone: ${zone.label} (TSB ${latest.tsb >= 0 ? '+' : ''}${latest.tsb}, HRV ${hrv} ms). ` +
+          (todayWo.isRun ? (readiness >= 70 ? 'Gute Erholung – geplante Einheit voll umsetzbar.' : 'Etwas Ermüdung – ruhig anlaufen und Puls beachten.') : 'Optimaler Tag für Regeneration & Mobilität.');
+
+        document.getElementById('ov-vo2').textContent = vo2;
+        document.getElementById('ov-hrv').textContent = `${hrv} ms`;
+        document.getElementById('ov-hrv-eval').textContent = hrv >= hrvBase - 3 ? `Ausgeglichen (Basis ${hrvBase})` : `Unter Basis (${hrvBase})`;
+        document.getElementById('ov-tsb').textContent = `${latest.tsb >= 0 ? '+' : ''}${latest.tsb}`;
+        document.getElementById('ov-tsb').style.color = zone.color;
+        document.getElementById('ov-ctl-atl').textContent = `CTL ${latest.ctl} · ATL ${latest.atl}`;
+
+        const doneKm = curWeekData.workouts.reduce((s, w) => s + (state.checked[w.id] ? w.km : 0), 0);
+        document.getElementById('ov-wk-km').textContent = `${doneKm.toFixed(1)} / ${curWeekData.totalKm} km`;
+        document.getElementById('ov-wk-bar').style.width = `${curWeekData.totalKm > 0 ? Math.min(100, (doneKm / curWeekData.totalKm) * 100) : 0}%`;
+
+        document.getElementById('ov-form-subtitle').textContent = `Zone: ${zone.label} · CTL ${latest.ctl} · ATL ${latest.atl}`;
+        renderMiniFormChart(well);
+
+        const revRuns = [...state.runs].reverse();
+        document.getElementById('ov-act-sub').textContent = state.isDemo ? 'Demo-Daten (Sync im Tab Sync)' : `${state.runs.length} Läufe von Intervals.icu`;
+        document.getElementById('ov-recent-body').innerHTML = revRuns.slice(0, 5).map(r => `
+          <tr>
+            <td>${r.date}</td><td><strong>${r.name}</strong></td><td>${r.distance.toFixed(1)} km</td>
+            <td style="color: var(--blue); font-weight: 700;">${fmtPace(r.movingTime / r.distance)} /km</td>
+            <td>${r.avgHr ? r.avgHr + ' bpm' : '--'}</td>
+          </tr>`).join('');
+
+        // TAB 2: FORM
+        const zBadge = document.getElementById('form-current-zone-badge');
+        zBadge.textContent = zone.label;
+        zBadge.className = `badge ${zone.badge}`;
+        document.getElementById('fm-ctl').textContent = latest.ctl;
+        document.getElementById('fm-atl').textContent = latest.atl;
+        document.getElementById('fm-tsb').textContent = `${latest.tsb >= 0 ? '+' : ''}${latest.tsb}`;
+        document.getElementById('fm-tsb').style.color = zone.color;
+        document.getElementById('fm-tsb-status').textContent = zone.label;
+        document.getElementById('fm-ramp').textContent = `${rampRate >= 0 ? '+' : ''}${rampRate}`;
+        document.getElementById('fm-ramp').style.color = rampRate > 7 ? 'var(--rose)' : rampRate >= 1 ? 'var(--green)' : 'var(--blue)';
+        document.getElementById('fm-hrv-rhr-badge').textContent = `${hrv} ms · ${rhr} bpm`;
+
+        renderMainFormChart(well);
+        render12WeekKmChart(state.runs);
+        renderHrvRhrChart(well);
+
+        // TAB 3: PLAN
+        document.getElementById('plan-active-days-badge').textContent = `${runDaysCount} Lauftage/Wo`;
+        document.getElementById('plan-cur-week-badge').textContent = `Woche ${curWeekNum} / 16`;
+        document.getElementById('toggle-pool-mode').checked = !!state.poolMode;
+
+        const gridEl = document.getElementById('weekday-grid');
+        gridEl.innerHTML = state.schedule.map((type, idx) => {
+          const meta = WORKOUT_TYPES[type];
+          return `
+            <button type="button" class="day-tile ${meta.cls} ${idx === todayIdx ? 'is-today' : ''}" data-cycle-day="${idx}">
+              <span class="dt-name">${DAY_SHORT[idx]}</span>
+              <span class="dt-dot"></span>
+              <span class="dt-type">${meta.short}</span>
+            </button>`;
+        }).join('');
+        gridEl.querySelectorAll('[data-cycle-day]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.cycleDay);
+            const nextIdx = (TYPE_CYCLE.indexOf(state.schedule[idx]) + 1) % TYPE_CYCLE.length;
+            state.schedule[idx] = TYPE_CYCLE[nextIdx];
+            saveState(); renderAll();
+          });
+        });
+
+        const weeksContainer = document.getElementById('plan-weeks-container');
+        weeksContainer.innerHTML = WEEKS_META.map(wm => {
+          const wd = computeWeekWorkouts(wm);
+          const isCur = wm.w === curWeekNum;
+          const visibleWorkouts = state.poolMode ? wd.workouts.filter(w => w.type !== 'rest') : wd.workouts;
+          const itemsHtml = visibleWorkouts.map(w => {
+            const isDone = !!state.checked[w.id];
+            const meta = WORKOUT_TYPES[w.type];
+            return `
+              <div class="wo-item">
+                <label class="wo-left">
+                  <input type="checkbox" data-check-wo="${w.id}" ${isDone ? 'checked' : ''} />
+                  <div>
+                    <div style="font-size: 0.84rem; font-weight: 700;" class="${isDone ? 'wo-done' : ''}">
+                      ${state.poolMode ? '' : `<span style="color: var(--blue);">${DAY_SHORT[w.dayIdx]}:</span> `}${w.title}
+                    </div>
+                    <div class="kpi-sub" style="margin: 0;">${w.isRun ? `${w.km} km · Pace ${w.pace}` : w.pace}</div>
+                  </div>
+                </label>
+                ${!state.poolMode ? `<button type="button" class="btn btn-xs" data-swap-w="${wm.w}" data-swap-d="${w.dayIdx}">Tauschen</button>` : `<span class="badge ${meta.badge}">Flexibel</span>`}
+              </div>`;
+          }).join('');
+
+          return `
+            <details class="week-card ${isCur ? 'is-current' : ''}" ${isCur ? 'open' : ''}>
+              <summary>
+                <div class="flex-row">
+                  <span>Woche ${wm.w} ${isCur ? '· AKTUELL' : ''}</span>
+                  <span class="badge ${wm.phase === 'Peak' ? 'badge-green' : wm.phase === 'Tapering' ? 'badge-amber' : 'badge-blue'}">${wm.phase}</span>
+                </div>
+                <span style="color: var(--blue); font-size: 0.82rem;">${wd.totalKm} km</span>
+              </summary>
+              <div class="week-body">${itemsHtml || '<div class="kpi-sub" style="padding-top:8px;">Keine Einheiten gewählt.</div>'}</div>
+            </details>`;
+        }).join('');
+
+        weeksContainer.querySelectorAll('[data-check-wo]').forEach(cb => {
+          cb.addEventListener('change', e => {
+            const id = e.target.dataset.checkWo;
+            if (e.target.checked) state.checked[id] = true; else delete state.checked[id];
+            saveState(); renderAll();
+          });
+        });
+        weeksContainer.querySelectorAll('[data-swap-w]').forEach(btn => {
+          btn.addEventListener('click', () => openSwapDayModal(Number(btn.dataset.swapW), Number(btn.dataset.swapD)));
+        });
+
+        // TAB 5: SYNC
+        document.getElementById('in-apikey').value = state.icu.apiKey || '';
+        document.getElementById('in-athlete').value = state.icu.athleteId || '0';
+        document.getElementById('sync-status-badge').textContent = state.isDemo ? 'Demo-Daten' : 'Live-Sync ✓';
+        document.getElementById('sync-status-badge').className = `badge ${state.isDemo ? 'badge-amber' : 'badge-green'}`;
+        document.getElementById('sync-last-time').textContent = state.icu.lastSync ? `Letzter Sync: ${state.icu.lastSync} Uhr` : 'Noch nicht synchronisiert';
+      }
+
       function switchTab(id) {
         document.querySelectorAll('.tab-view').forEach(v => v.classList.toggle('active', v.id === `view-${id}`));
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       }
 
-      // --- INITIALISIERUNG ---
-      function init() {
+      // =========================================================================
+      // iOS HOME-BILDSCHIRM ICON (180x180 PNG VIA CANVAS FÜR SAFARI)
+      // =========================================================================
+      function generateAppleTouchIconPng() {
         try {
-          document.getElementById('in-date').value = toISO(new Date());
+          const canvas = document.createElement('canvas');
+          canvas.width = 180;
+          canvas.height = 180;
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
 
-          document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
-          document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
-          document.getElementById('ov-daily-card').addEventListener('click', () => switchTab('recommend'));
+          // Kräftiger blauer Verlauf (#0ea5e9 -> #1d4ed8) vollflächig (iOS rundet selbst ab)
+          const grad = ctx.createLinearGradient(0, 0, 180, 180);
+          grad.addColorStop(0, '#0ea5e9');
+          grad.addColorStop(1, '#1d4ed8');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, 180, 180);
 
-          document.getElementById('hdr-status-badge').addEventListener('click', () => switchTab('sync'));
-          document.getElementById('hdr-refresh-btn').addEventListener('click', () => {
-            if (!state.icu.apiKey) switchTab('sync');
-            else syncIntervalsIcu(false);
+          // Weißes Läufer-Symbol exakt zentriert (24x24 -> 120x120 mit 30px Rand)
+          ctx.save();
+          ctx.translate(30, 30);
+          ctx.scale(5, 5);
+          ctx.fillStyle = '#ffffff';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2.4;
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+
+          // Kopf
+          ctx.beginPath();
+          ctx.arc(14.5, 4.8, 2.1, 0, Math.PI * 2);
+          ctx.fill();
+
+          // Oberkörper & hinteres Bein
+          ctx.beginPath();
+          ctx.moveTo(13.2, 8.2);
+          ctx.lineTo(10.6, 13.5);
+          ctx.lineTo(6.2, 15.8);
+          ctx.stroke();
+
+          // Vorderes Bein
+          ctx.beginPath();
+          ctx.moveTo(10.6, 13.5);
+          ctx.lineTo(14.8, 15.8);
+          ctx.lineTo(13.8, 20.5);
+          ctx.stroke();
+
+          // Arme
+          ctx.beginPath();
+          ctx.moveTo(7.2, 10.8);
+          ctx.lineTo(10.4, 8.6);
+          ctx.lineTo(13.2, 8.2);
+          ctx.lineTo(15.8, 10.6);
+          ctx.lineTo(18.5, 9.8);
+          ctx.stroke();
+
+          ctx.restore();
+
+          const link = document.getElementById('apple-touch-icon-link') || document.querySelector('link[rel="apple-touch-icon"]');
+          if (link) link.href = canvas.toDataURL('image/png');
+        } catch {}
+      }
+
+      // --- INIT ---
+      function init() {
+        generateAppleTouchIconPng();
+        document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+        document.querySelectorAll('[data-goto]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.goto)));
+        document.getElementById('hdr-status').addEventListener('click', () => switchTab('sync'));
+
+        // Formkurve Zeitraum-Umschalter (30 / 60 / 90 Tage)
+        document.querySelectorAll('#form-range-group .pill-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            formDays = Number(btn.dataset.days);
+            scrubbedIdx = null;
+            document.querySelectorAll('#form-range-group .pill-btn').forEach(x => x.classList.toggle('active', x === btn));
+            renderMainFormChart(state.wellness);
           });
+        });
 
-          // API-Key Zeigen/Verbergen
-          document.getElementById('btn-toggle-pw').addEventListener('click', () => {
-            const inp = document.getElementById('icu-key');
-            const isPw = inp.type === 'password';
-            inp.type = isPw ? 'text' : 'password';
-            document.getElementById('btn-toggle-pw').textContent = isPw ? 'Verbergen' : 'Zeigen';
+        // Formkurve Kurven ein-/ausblenden (CTL / ATL / TSB)
+        document.querySelectorAll('.chip-btn[data-series]').forEach(chip => {
+          chip.addEventListener('click', () => {
+            const key = chip.dataset.series;
+            visibleSeries[key] = !visibleSeries[key];
+            chip.classList.toggle('active', visibleSeries[key]);
+            renderMainFormChart(state.wellness);
           });
+        });
 
-          // Intervals.icu Formular
-          document.getElementById('form-icu').addEventListener('submit', e => {
-            e.preventDefault();
-            state.icu.apiKey = document.getElementById('icu-key').value.trim();
-            state.icu.athleteId = document.getElementById('icu-athlete').value.trim() || '0';
-            saveState();
-            syncIntervalsIcu(false);
+        // Heute anpassen
+        document.getElementById('btn-ov-edit-today').addEventListener('click', () => {
+          const today = new Date();
+          const curWeekNum = Math.max(1, Math.min(16, Math.floor((today - PLAN_START) / (7 * 86400000)) + 1));
+          openDayTypeModal(getMondayIndex(today), curWeekNum);
+        });
+
+        // Presets (2, 3, 4, 5 Lauftage)
+        const PRESETS = {
+          '2': ['rest', 'rest', 'quality', 'rest', 'strength', 'rest', 'long'],
+          '3': ['rest', 'easy', 'rest', 'quality', 'strength', 'rest', 'long'],
+          '4': ['rest', 'easy', 'quality', 'rest', 'easy', 'strength', 'long'],
+          '5': ['easy', 'quality', 'rest', 'easy', 'easy', 'strength', 'long']
+        };
+        document.querySelectorAll('[data-preset]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.schedule = [...PRESETS[btn.dataset.preset]];
+            state.weekOverrides = {};
+            saveState(); renderAll();
+            toast(`Preset „${btn.dataset.preset} Lauftage“ aktiviert.`, 'ok');
           });
+        });
 
-          document.getElementById('btn-clear-key').addEventListener('click', () => {
-            state.icu.apiKey = '';
-            state.icu.lastSync = null;
-            addLog('API-Schlüssel gelöscht.');
-            saveState();
-            setHeaderStatus('demo');
-            renderAll();
-            toast('API-Schlüssel gelöscht.');
-          });
+        document.getElementById('toggle-pool-mode').addEventListener('change', e => {
+          state.poolMode = e.target.checked;
+          saveState(); renderAll();
+        });
 
-          // Manuell Lauf hinzufügen
-          document.getElementById('form-add-run').addEventListener('submit', e => {
-            e.preventDefault();
-            const date = document.getElementById('in-date').value;
-            const name = document.getElementById('in-name').value.trim();
-            const dist = parseFloat(document.getElementById('in-dist').value);
-            const sec = parseTimeSec(document.getElementById('in-time').value);
-            const hr = document.getElementById('in-hr').value ? parseInt(document.getElementById('in-hr').value, 10) : null;
-            if (!date || !name || isNaN(dist) || dist <= 0 || sec <= 0) return toast('Bitte gültige Daten eingeben.', 'err');
+        document.getElementById('btn-modal-close').addEventListener('click', () => modal.classList.add('hidden'));
+        modal.addEventListener('click', e => { if (e.target === modal) modal.classList.add('hidden'); });
 
-            state.runs.push({ id: 'man_' + Date.now(), date, name, distance: dist, movingTime: sec, avgHr: hr, load: Math.round((sec / 60) * 0.9), source: 'Manuell' });
-            state.isDemo = false;
-            addLog(`Manueller Lauf hinzugefügt: ${name} (${dist} km).`);
-            saveState();
-            renderAll();
-            e.target.reset();
-            document.getElementById('in-date').value = toISO(new Date());
-            toast('Lauf gespeichert!', 'ok');
-          });
+        document.getElementById('pace-slider').addEventListener('input', renderPaceCalc);
+        document.getElementById('btn-pace-reset').addEventListener('click', () => {
+          document.getElementById('pace-slider').value = 240; renderPaceCalc();
+        });
+        renderPaceCalc();
 
-          // JSON Export / Import
-          document.getElementById('btn-export-json').addEventListener('click', () => {
-            const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `wien2027_backup_${toISO(new Date())}.json`;
-            a.click();
-            URL.revokeObjectURL(url);
-            toast('JSON-Backup exportiert.', 'ok');
-          });
+        // Sync Formular
+        document.getElementById('btn-toggle-pw').addEventListener('click', () => {
+          const inp = document.getElementById('in-apikey');
+          const isPw = inp.type === 'password';
+          inp.type = isPw ? 'text' : 'password';
+          document.getElementById('btn-toggle-pw').textContent = isPw ? 'Verbergen' : 'Zeigen';
+        });
 
-          document.getElementById('in-import-json').addEventListener('change', e => {
-            const f = e.target.files[0];
-            if (!f) return;
-            const reader = new FileReader();
-            reader.onload = ev => {
-              try {
-                const parsed = JSON.parse(ev.target.result);
-                if (!Array.isArray(parsed.runs)) throw new Error();
-                state = { ...defaultState(), ...parsed };
-                saveState();
-                renderAll();
-                toast('Backup erfolgreich importiert!', 'ok');
-              } catch {
-                toast('Ungültige JSON-Datei.', 'err');
-              }
-            };
-            reader.readAsText(f, 'UTF-8');
-            e.target.value = '';
-          });
+        document.getElementById('form-sync').addEventListener('submit', e => {
+          e.preventDefault();
+          state.icu.apiKey = document.getElementById('in-apikey').value.trim();
+          state.icu.athleteId = document.getElementById('in-athlete').value.trim() || '0';
+          saveState();
+          syncIntervalsIcu(false);
+        });
 
-          document.getElementById('btn-restore-demo').addEventListener('click', () => {
-            state = defaultState();
-            saveState();
-            setHeaderStatus('demo');
-            renderAll();
-            toast('Demo-Daten wiederhergestellt.');
-          });
+        document.getElementById('btn-reset-demo').addEventListener('click', () => {
+          state.isDemo = true;
+          state.icu.apiKey = '';
+          state.icu.lastSync = null;
+          state.runs = buildDemoRuns();
+          state.wellness = buildDemoWellness();
+          scrubbedIdx = null;
+          saveState(); renderAll();
+          document.getElementById('sync-msg').textContent = 'Auf 90-Tage-Demo-Daten zurückgesetzt.';
+          toast('Demo-Daten wiederhergestellt.');
+        });
 
-          // Sofort rendern & bei gespeichertem API-Key automatisch synchronisieren
-          renderAll();
-          if (state.icu.apiKey) {
-            syncIntervalsIcu(true);
-          } else {
-            setHeaderStatus('demo');
-          }
-        } catch (err) {
-          console.error('Init Error:', err);
-          toast('Startfehler – bitte Seite neu laden.', 'err');
-        }
+        renderAll();
+        if (state.icu.apiKey) syncIntervalsIcu(true);
       }
 
       if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
