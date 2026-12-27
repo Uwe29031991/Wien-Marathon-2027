@@ -1341,6 +1341,7 @@
           <button type="button" class="btn btn-danger" id="btn-clear-creds">Zugangsdaten löschen</button>
         </div>
         <div class="kpi-sub num" id="sync-status-text">Status: Demo-Modus aktiv</div>
+        <div class="kpi-sub num" id="sync-tz-text">Zeitzone: Wien (Europe/Vienna · MEZ/MESZ)</div>
       </div>
 
       <!-- Sync Diagnose Protocol -->
@@ -1582,11 +1583,12 @@
       'use strict';
 
       /* =========================================================================
-         1. CONSTANTS, DATE HELPERS (TIMEZONE-SAFE) & UTILITIES
+         1. CONSTANTS, VIENNA TIMEZONE (Europe/Vienna) & UTILITIES
       ========================================================================= */
       const STORAGE_KEY = 'wien_marathon_2027_garmin_pwa_v5';
-      const RACE_DATE_YMD = '2027-04-18'; // Sunday, 18.04.2027
-      const PLAN_START_YMD = '2026-12-28'; // Monday, KW 53
+      const VIENNA_TZ = 'Europe/Vienna';
+      const RACE_DATE_YMD = '2027-04-18'; // Sonntag, 18.04.2027, 09:00 MESZ
+      const PLAN_START_YMD = '2026-12-28'; // Montag, KW 53
       const DOW_LABELS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
 
       const DAY_TYPES = {
@@ -1632,11 +1634,146 @@
         return Math.max(min, Math.min(max, val));
       }
 
+      /* Zeitzonensichere Wien-Helfer (Europe/Vienna · automatisch MEZ/MESZ) */
+      function getViennaTodayISO() {
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: VIENNA_TZ,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(new Date());
+        } catch (_) {
+          const d = new Date();
+          return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+      }
+
+      function getViennaTzAbbr(dateOrTs = new Date()) {
+        try {
+          const dt = dateOrTs instanceof Date ? dateOrTs : new Date(dateOrTs);
+          const parts = new Intl.DateTimeFormat('de-AT', {
+            timeZone: VIENNA_TZ,
+            timeZoneName: 'short'
+          }).formatToParts(dt);
+          const raw = (parts.find(p => p.type === 'timeZoneName') || {}).value || '';
+          if (/MESZ|CEST|GMT\+2/i.test(raw)) return 'MESZ';
+          if (/MEZ|CET|GMT\+1/i.test(raw)) return 'MEZ';
+          return raw || 'MEZ';
+        } catch (_) {
+          return 'MEZ';
+        }
+      }
+
+      function getViennaTimeLabel(dateOrTs = new Date(), withSeconds = false) {
+        try {
+          const dt = dateOrTs instanceof Date ? dateOrTs : new Date(dateOrTs);
+          const opts = {
+            timeZone: VIENNA_TZ,
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: false
+          };
+          if (withSeconds) opts.second = '2-digit';
+          const t = new Intl.DateTimeFormat('de-AT', opts).format(dt);
+          return `${t} ${getViennaTzAbbr(dt)}`;
+        } catch (_) {
+          return '–';
+        }
+      }
+
+      function parseISODateNoonUTC(isoDate) {
+        const [y, m, d] = String(isoDate || '').slice(0, 10).split('-').map(Number);
+        return new Date(Date.UTC(y || 2027, (m || 1) - 1, d || 1, 12, 0, 0, 0));
+      }
+
+      function formatViennaDate(isoDate, options = { day: '2-digit', month: '2-digit', year: 'numeric' }) {
+        try {
+          return new Intl.DateTimeFormat('de-AT', {
+            timeZone: VIENNA_TZ,
+            ...options
+          }).format(parseISODateNoonUTC(isoDate));
+        } catch (_) {
+          return String(isoDate || '');
+        }
+      }
+
+      function toViennaISODate(rawDateStr) {
+        if (!rawDateStr) return '';
+        const s = String(rawDateStr).trim();
+        // Reine Kalenderdaten oder lokale Intervals-Zeitstempel ohne Z/Offset direkt übernehmen
+        if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
+        if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(s) && !/(Z|[+-]\d{2}:?\d{2})$/i.test(s)) {
+          return s.slice(0, 10);
+        }
+        // UTC- oder Offset-Zeitstempel exakt in Europe/Vienna umrechnen
+        const dt = new Date(s);
+        if (!isNaN(dt.getTime())) {
+          try {
+            return new Intl.DateTimeFormat('en-CA', {
+              timeZone: VIENNA_TZ,
+              year: 'numeric',
+              month: '2-digit',
+              day: '2-digit'
+            }).format(dt);
+          } catch (_) {}
+        }
+        return /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : '';
+      }
+
       function toLocalYMD(dateObj) {
-        const y = dateObj.getFullYear();
-        const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-        const d = String(dateObj.getDate()).padStart(2, '0');
+        if (!dateObj) return getViennaTodayISO();
+        try {
+          return new Intl.DateTimeFormat('en-CA', {
+            timeZone: VIENNA_TZ,
+            year: 'numeric',
+            month: '2-digit',
+            day: '2-digit'
+          }).format(dateObj);
+        } catch (_) {
+          const y = dateObj.getFullYear();
+          const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+          const d = String(dateObj.getDate()).padStart(2, '0');
+          return `${y}-${m}-${d}`;
+        }
+      }
+
+      function parseLocalYMD(ymd) {
+        return parseISODateNoonUTC(ymd);
+      }
+
+      function addDays(ymd, days) {
+        const dt = parseISODateNoonUTC(ymd);
+        dt.setUTCDate(dt.getUTCDate() + days);
+        const y = dt.getUTCFullYear();
+        const m = String(dt.getUTCMonth() + 1).padStart(2, '0');
+        const d = String(dt.getUTCDate()).padStart(2, '0');
         return `${y}-${m}-${d}`;
+      }
+
+      function diffDays(ymdA, ymdB) {
+        return Math.round((parseISODateNoonUTC(ymdA) - parseISODateNoonUTC(ymdB)) / 86400000);
+      }
+
+      function getISOWeek(ymd) {
+        const dt = parseISODateNoonUTC(ymd);
+        const dayNum = dt.getUTCDay() || 7;
+        dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+        const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1, 12, 0, 0, 0));
+        return Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+      }
+
+      function getViennaDowIndex(ymd) {
+        // 0 = Mo ... 6 = So (UTC-Mittag ist immun gegen Sommerzeitumstellung)
+        return (parseISODateNoonUTC(ymd).getUTCDay() + 6) % 7;
+      }
+
+      function fmtDM(ymd) {
+        return formatViennaDate(ymd, { day: '2-digit', month: '2-digit' });
+      }
+
+      function fmtDMY(ymd) {
+        return formatViennaDate(ymd, { day: '2-digit', month: '2-digit', year: 'numeric' });
       }
 
       function parseLocalYMD(ymd) {
@@ -1758,7 +1895,7 @@
          2. STATE MANAGEMENT & DEMO DATA
       ========================================================================= */
       function buildDemoData() {
-        const today = toLocalYMD(new Date());
+        const today = getViennaTodayISO();
         const wellness = [];
         const activities = [];
 
@@ -1766,7 +1903,7 @@
         let atl = 40.2;
         for (let i = 89; i >= 0; i--) {
           const ymd = addDays(today, -i);
-          const dow = (parseLocalYMD(ymd).getDay() + 6) % 7;
+          const dow = getViennaDowIndex(ymd);
           let load = 0;
           if (ymd === '2026-12-26') {
             load = 33;
@@ -2039,7 +2176,7 @@
       }
 
       function getAllValidSleepRecords(limit = 14) {
-        const today = toLocalYMD(new Date());
+        const today = getViennaTodayISO();
         const list = [];
         const sorted = [...(state.wellness || [])].sort((a, b) => a.id.localeCompare(b.id));
         for (let i = sorted.length - 1; i >= 0 && list.length < limit; i--) {
@@ -2052,7 +2189,7 @@
       }
 
       function getLatestSleepRecord() {
-        const today = toLocalYMD(new Date());
+        const today = getViennaTodayISO();
         const todayRec = getSleepRecordForDate(today);
         if (todayRec) return todayRec;
         const all = getAllValidSleepRecords(1);
@@ -2064,7 +2201,7 @@
       ========================================================================= */
       function getLatestWellness() {
         if (!state.wellness || !state.wellness.length) {
-          return { id: toLocalYMD(new Date()), ctl: 40, atl: 40, tsb: 0, hrv: 58, restingHR: 48 };
+          return { id: getViennaTodayISO(), ctl: 40, atl: 40, tsb: 0, hrv: 58, restingHR: 48 };
         }
         return state.wellness[state.wellness.length - 1];
       }
@@ -2099,7 +2236,7 @@
       }
 
       function getAdaptiveWindowIndices() {
-        const today = toLocalYMD(new Date());
+        const today = getViennaTodayISO();
         const diff = diffDays(today, PLAN_START_YMD);
         let startIdx = diff < 0 ? 0 : Math.floor(diff / 7);
         startIdx = clamp(startIdx, 0, BASE_WEEKS.length - 1);
@@ -2109,7 +2246,7 @@
       }
 
       function get14DayVolumeStats() {
-        const today = toLocalYMD(new Date());
+        const today = getViennaTodayISO();
         const from14 = addDays(today, -13);
         const actualKm = (state.activities || [])
           .filter(a => a.type === 'Run' && a.date >= from14 && a.date <= today)
@@ -2223,7 +2360,7 @@
         const baseSum = win.reduce((s, i) => s + BASE_WEEKS[i].km, 0);
         const adaptSum = win.reduce((s, i) => s + getEffectiveKmForWeek(i), 0);
         state.adaptSummary = {
-          updatedAt: new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }),
+          updatedAt: getViennaTimeLabel(new Date(), false),
           winKws: win.map(i => `KW ${BASE_WEEKS[i].kw}`).join(' & '),
           baseSum,
           adaptSum,
@@ -2306,7 +2443,7 @@
 
         const syncSub = document.getElementById('hero-sync-sub');
         if (state.creds.apiKey && state.creds.apiKey.trim()) {
-          const ts = state.lastSyncIso ? new Date(state.lastSyncIso).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) : 'Bereit';
+          const ts = state.lastSyncIso ? getViennaTimeLabel(state.lastSyncIso, false) : 'Bereit';
           syncSub.textContent = `Intervals.icu · Zuletzt: ${ts}`;
         } else {
           syncSub.textContent = 'Demo-Modus · Tippen zum Verbinden';
@@ -2314,8 +2451,8 @@
       }
 
       function renderHeute() {
-        const today = toLocalYMD(new Date());
-        document.getElementById('today-date-label').textContent = fmtDMY(today);
+        const today = getViennaTodayISO();
+        document.getElementById('today-date-label').textContent = `${fmtDMY(today)} (${getViennaTzAbbr()})`;
 
         const daysLeft = Math.max(0, diffDays(RACE_DATE_YMD, today));
         const goalPace = fmtPace(state.goalSec / 42.195);
@@ -2324,7 +2461,7 @@
             <div>
               <div class="kpi-label">🏁 Countdown Wien-Marathon</div>
               <div style="font-size:26px; font-weight:800; letter-spacing:-0.03em; margin-top:2px;" class="num">Noch ${daysLeft} Tage</div>
-              <div class="card-sub num">Sonntag, 18.04.2027 · Ziel ${fmtSecAsHMS(state.goalSec)} (${goalPace}/km)</div>
+              <div class="card-sub num">Sonntag, 18.04.2027 · 09:00 MESZ · Ziel ${fmtSecAsHMS(state.goalSec)} (${goalPace}/km)</div>
             </div>
             <span class="pill pill-blue num">${Math.ceil(daysLeft / 7)} Wo.</span>
           </div>`;
@@ -2370,7 +2507,7 @@
           ? `<div class="sleep-bar"><div class="sb-deep" style="width:${sleep.deepPct}%"></div><div class="sb-light" style="width:${sleep.lightPct}%"></div><div class="sb-rem" style="width:${sleep.remPct}%"></div></div>`
           : '';
 
-        const dow = (parseLocalYMD(today).getDay() + 6) % 7;
+        const dow = getViennaDowIndex(today);
         const curMon = addDays(today, -dow);
         const curKw = getISOWeek(curMon);
         const curKwKm = (state.activities || [])
@@ -2871,7 +3008,7 @@
         document.getElementById('pace-goal-pace-pill').textContent = `${fmtPace(mpSec)} /km`;
 
         // Riegel Race Prediction from strongest run >= 3 km in last 90 days + CTL adjustment
-        const cutoff = addDays(toLocalYMD(new Date()), -90);
+        const cutoff = addDays(getViennaTodayISO(), -90);
         const candidates = (state.activities || []).filter(a => a.type === 'Run' && a.distanceKm >= 3 && a.movingTimeSec > 0 && a.date >= cutoff);
         const latest = getLatestWellness();
         const ctlExp = clamp(1.06 + (45 - (latest.ctl || 40)) * 0.0012, 1.045, 1.09);
@@ -2964,7 +3101,7 @@
       }
 
       function addDiag(level, title, detail = '') {
-        const time = new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        const time = getViennaTimeLabel(new Date(), true);
         diagEntries.push({ level, title, detail, time });
         renderDiagnose();
       }
@@ -3079,9 +3216,14 @@
         document.getElementById('sync-api-key').value = state.creds.apiKey || '';
         document.getElementById('sync-proxy-url').value = state.creds.proxyUrl || '';
         document.getElementById('sync-lthr').value = state.lthr || 183;
+        const lastSyncStr = state.lastSyncIso
+          ? `${fmtDMY(toViennaISODate(state.lastSyncIso))}, ${getViennaTimeLabel(state.lastSyncIso, false)}`
+          : '–';
         document.getElementById('sync-status-text').textContent = state.mode === 'live'
-          ? `Status: Live verbunden${state.athleteName ? ` (${state.athleteName})` : ''} · Letzter Sync: ${state.lastSyncIso ? new Date(state.lastSyncIso).toLocaleString('de-AT') : '–'}`
+          ? `Status: Live verbunden${state.athleteName ? ` (${state.athleteName})` : ''} · Letzter Sync: ${lastSyncStr}`
           : 'Status: Demo-Modus aktiv';
+        const tzEl = document.getElementById('sync-tz-text');
+        if (tzEl) tzEl.textContent = `Zeitzone: Wien (Europe/Vienna · aktuell ${getViennaTzAbbr()})`;
         renderDiagnose();
       }
 
@@ -3147,8 +3289,8 @@
           }
           addDiag('ok', `1/5 Profil verifiziert (${state.athleteName || resolvedId})`, `ID: ${resolvedId} · LTHR: ${state.lthr} bpm`);
 
-          // Lokaler Zeitraum: 120 Tage zurück bis morgen (+1 Tag gegen Zeitzonen-Versatz)
-          const today = toLocalYMD(new Date());
+          // Wiener Zeitraum: 120 Tage zurück bis morgen (+1 Tag gegen Zeitzonen-Versatz)
+          const today = getViennaTodayISO();
           const oldest = addDays(today, -120);
           const newest = addDays(today, 1);
 
@@ -3213,7 +3355,7 @@
                 return;
               }
               const rawDate = a.start_date_local || a.start_date || '';
-              const dateStr = typeof rawDate === 'string' ? rawDate.slice(0, 10) : '';
+              const dateStr = toViennaISODate(rawDate);
               if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return;
 
               const actType = String(a.type || a.sport_type || 'Run');
@@ -3679,7 +3821,7 @@
         bar7.innerHTML = last7.map(item => {
           const hPct = clamp((item.totalSleepMins / 60 / 9.5) * 100, 14, 100);
           const col = item.rating >= 8 ? 'var(--green)' : item.rating >= 6.5 ? 'var(--sleep-rem)' : 'var(--amber)';
-          const dowStr = DOW_LABELS[(parseLocalYMD(item.date).getDay() + 6) % 7];
+          const dowStr = DOW_LABELS[getViennaDowIndex(item.date)];
           return `
             <button type="button" class="sleep-7d-col ${item.date === rec.date ? 'active' : ''}" data-s7-ymd="${item.date}">
               <span style="font-size:10px; font-weight:700; color:${col};">${item.score}</span>
@@ -3941,7 +4083,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `wien-marathon-2027-backup-${toLocalYMD(new Date())}.json`;
+          a.download = `wien-marathon-2027-backup-${getViennaTodayISO()}.json`;
           document.body.appendChild(a);
           a.click();
           a.remove();
