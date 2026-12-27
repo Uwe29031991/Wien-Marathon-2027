@@ -1007,6 +1007,36 @@
 
     .sleep-phase-row:last-child { border-bottom: none; }
 
+    /* Sync Diagnose Protocol */
+    .diag-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    .diag-item {
+      background: #0D1016;
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--muted);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .diag-item.ok   { border-left-color: var(--green); }
+    .diag-item.warn { border-left-color: var(--amber); }
+    .diag-item.err  { border-left-color: var(--red); background: rgba(239, 68, 68, 0.08); }
+    .diag-item.info { border-left-color: var(--garmin-blue-bright); }
+
+    .input-with-btn {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1277,24 +1307,51 @@
         <div class="card-sub">Zugangsdaten bleiben ausschließlich lokal in deinem Browser (localStorage).</div>
 
         <div>
-          <label class="fl" for="sync-athlete-id">Athlete ID (z. B. i12345 oder 0)</label>
-          <input type="text" id="sync-athlete-id" placeholder="i12345" autocomplete="off" />
+          <label class="fl" for="sync-athlete-id">Athlete ID (leer oder 0 = automatisch)</label>
+          <input type="text" id="sync-athlete-id" placeholder="0 oder i12345" autocomplete="off" />
+          <div class="kpi-sub" style="margin-top:4px;">Tipp: Lass das Feld leer oder gib <strong>0</strong> ein – Intervals.icu erkennt dein Profil automatisch über den API-Key (Einstellungen → Entwicklereinstellungen).</div>
         </div>
         <div>
-          <label class="fl" for="sync-api-key">API Key (Intervals.icu Einstellungen → Entwickler)</label>
-          <input type="password" id="sync-api-key" placeholder="••••••••••••••••" autocomplete="off" />
+          <label class="fl" for="sync-api-key">API Key (Intervals.icu Einstellungen → Entwicklereinstellungen)</label>
+          <div class="input-with-btn">
+            <input type="password" id="sync-api-key" placeholder="••••••••••••••••" autocomplete="off" />
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-toggle-apikey" style="min-height:44px; flex-shrink:0;" aria-label="API-Key ein-/ausblenden">👁️</button>
+          </div>
         </div>
         <div>
           <label class="fl" for="sync-lthr">LTHR – Laktatschwelle Herzfrequenz (bpm, Standard 183)</label>
           <input type="number" id="sync-lthr" min="120" max="220" value="183" class="num" />
         </div>
 
-        <button type="button" class="btn btn-primary" id="btn-sync-now">🔄 Jetzt mit Intervals.icu synchronisieren</button>
+        <details class="card card-elev" style="padding:10px 12px;">
+          <summary style="cursor:pointer; font-size:12.5px; font-weight:700; color:var(--muted);">Erweitert: Eigene CORS-Proxy-URL (optional)</summary>
+          <div style="margin-top:8px;">
+            <label class="fl" for="sync-proxy-url">Proxy-Basis-URL (Standard leer = direkt https://intervals.icu)</label>
+            <input type="text" id="sync-proxy-url" placeholder="https://mein-worker.workers.dev" autocomplete="off" />
+            <div class="kpi-sub" style="margin-top:4px;">Nur nötig, falls dein Netzwerk oder ein Browser-Container direkte Requests an intervals.icu blockiert.</div>
+          </div>
+        </details>
+
+        <div class="grid grid-2">
+          <button type="button" class="btn btn-ghost" id="btn-test-conn">🩺 Verbindung testen</button>
+          <button type="button" class="btn btn-primary" id="btn-sync-now">🔄 Jetzt synchronisieren</button>
+        </div>
         <div class="grid grid-2">
           <button type="button" class="btn btn-ghost" id="btn-demo-reset">Demo-Daten laden</button>
           <button type="button" class="btn btn-danger" id="btn-clear-creds">Zugangsdaten löschen</button>
         </div>
         <div class="kpi-sub num" id="sync-status-text">Status: Demo-Modus aktiv</div>
+      </div>
+
+      <!-- Sync Diagnose Protocol -->
+      <div class="sec-head"><span>SYNC-DIAGNOSE-PROTOKOLL</span><span class="num" id="diag-badge">Bereit</span></div>
+      <div class="card" id="sync-diagnose-card">
+        <div class="diag-list num" id="sync-diag-list">
+          <div class="diag-item info">
+            <strong>Bereit für Verbindungstest</strong>
+            <span style="color:var(--muted);">Tippe auf „Verbindung testen“ oder „Jetzt synchronisieren“, um die einzelnen API-Schritte live zu prüfen.</span>
+          </div>
+        </div>
       </div>
 
       <div class="sec-head"><span>DATENSICHERUNG (JSON)</span><span>Export &amp; Import</span></div>
@@ -1798,7 +1855,8 @@
         return {
           mode: 'demo',
           lastSyncIso: null,
-          creds: { athleteId: '', apiKey: '' },
+          creds: { athleteId: '', apiKey: '', proxyUrl: '' },
+          athleteName: '',
           lthr: 183,
           goalSec: 3 * 3600 + 59 * 60, // 3:59:00
           flexDays: false,
@@ -2234,7 +2292,7 @@
         pill.className = `pill num ${state.mode === 'live' ? 'pill-green' : 'pill-blue'}`;
 
         const syncSub = document.getElementById('hero-sync-sub');
-        if (state.creds.athleteId && state.creds.apiKey) {
+        if (state.creds.apiKey && state.creds.apiKey.trim()) {
           const ts = state.lastSyncIso ? new Date(state.lastSyncIso).toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit' }) : 'Bereit';
           syncSub.textContent = `Intervals.icu · Zuletzt: ${ts}`;
         } else {
@@ -2865,28 +2923,181 @@
       }
 
       /* =========================================================================
-         9. INTERVALS.ICU API V1 SYNC & JSON BACKUP
+         9. INTERVALS.ICU API V1 SYNC (CORS-SAFE, AUTO-RESOLVE & DIAGNOSE)
       ========================================================================= */
-      function renderSync() {
-        document.getElementById('sync-athlete-id').value = state.creds.athleteId || '';
-        document.getElementById('sync-api-key').value = state.creds.apiKey || '';
-        document.getElementById('sync-lthr').value = state.lthr || 183;
-        document.getElementById('sync-status-text').textContent = state.mode === 'live'
-          ? `Status: Live verbunden · Letzter Sync: ${state.lastSyncIso ? new Date(state.lastSyncIso).toLocaleString('de-AT') : '–'}`
-          : 'Status: Demo-Modus aktiv';
+      let diagEntries = [];
+
+      function renderDiagnose() {
+        const list = document.getElementById('sync-diag-list');
+        const badge = document.getElementById('diag-badge');
+        if (!list) return;
+        if (!diagEntries.length) {
+          list.innerHTML = `<div class="diag-item info"><strong>Bereit</strong><span style="color:var(--muted);">Noch kein Sync-Durchlauf gestartet.</span></div>`;
+          if (badge) badge.textContent = 'Bereit';
+          return;
+        }
+        const hasErr = diagEntries.some(e => e.level === 'err');
+        const hasWarn = diagEntries.some(e => e.level === 'warn');
+        if (badge) badge.textContent = hasErr ? 'Fehler' : hasWarn ? 'Hinweis' : 'OK';
+        list.innerHTML = diagEntries.map(e => `
+          <div class="diag-item ${e.level}">
+            <div class="flex-between">
+              <strong>${escapeHtml(e.title)}</strong>
+              <span style="color:var(--muted); font-size:10.5px;">${escapeHtml(e.time)}</span>
+            </div>
+            ${e.detail ? `<span style="color:#CBD5E1;">${escapeHtml(e.detail)}</span>` : ''}
+          </div>`).join('');
+      }
+
+      function addDiag(level, title, detail = '') {
+        const time = new Date().toLocaleTimeString('de-AT', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        diagEntries.push({ level, title, detail, time });
+        renderDiagnose();
+      }
+
+      function utf8ToBase64(str) {
+        const bytes = new TextEncoder().encode(str);
+        let bin = '';
+        bytes.forEach(b => { bin += String.fromCharCode(b); });
+        return btoa(bin);
+      }
+
+      function normalizeAthleteId(raw) {
+        const s = String(raw || '').trim();
+        if (!s || s === '0') return '0';
+        const urlMatch = s.match(/intervals\.icu\/athlete\/(i?\d+)/i);
+        if (urlMatch) {
+          const idPart = urlMatch[1];
+          return idPart.toLowerCase().startsWith('i') ? idPart : `i${idPart}`;
+        }
+        if (/^\d+$/.test(s)) return `i${s}`;
+        return s;
+      }
+
+      function getApiBaseUrl() {
+        const p = (state.creds.proxyUrl || '').trim().replace(/\/+$/, '');
+        return p || 'https://intervals.icu';
       }
 
       function authHeaders(apiKey) {
-        return { 'Authorization': 'Basic ' + btoa('API_KEY:' + apiKey) };
+        // Strictly only Authorization + Accept on GET (never Content-Type/Cache-Control/X-Requested-With)
+        return {
+          'Authorization': 'Basic ' + utf8ToBase64('API_KEY:' + String(apiKey || '').trim()),
+          'Accept': 'application/json'
+        };
+      }
+
+      function explainSyncError(err) {
+        if (!err) return 'Unbekannter Fehler.';
+        if (err.name === 'AbortError' || err.code === 'TIMEOUT') {
+          return 'Timeout: Intervals.icu antwortet nicht innerhalb von 15 Sekunden.';
+        }
+        if (err.status === 401) {
+          return 'HTTP 401: API-Key ungültig. Hinweis: Kein Passwort verwenden, sondern den API-Key aus Intervals.icu → Einstellungen → Entwicklereinstellungen.';
+        }
+        if (err.status === 403 || err.status === 404) {
+          return `HTTP ${err.status}: Athlete-ID ungültig. Hinweis: Feld leer lassen, "0" verwenden oder ID mit führendem "i" (z. B. i12345) eingeben.`;
+        }
+        if (err instanceof TypeError || /failed to fetch|load failed|networkerror|cors/i.test(String(err.message))) {
+          return 'CORS / Netzwerkfehler: Direkter Abruf blockiert (häufig in Vorschau-Iframes, bei Adblockern oder fehlendem Netz). Tipp: App direkt über HTTPS/Home-Bildschirm öffnen oder unter „Erweitert“ eine eigene Proxy-URL eintragen.';
+        }
+        return err.message || String(err);
+      }
+
+      async function intervalsFetch(path, apiKey, timeoutMs = 15000) {
+        const url = `${getApiBaseUrl()}${path}`;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+        try {
+          const res = await fetch(url, {
+            method: 'GET',
+            mode: 'cors',
+            credentials: 'omit',
+            cache: 'no-store',
+            headers: authHeaders(apiKey),
+            signal: ctrl.signal
+          });
+          if (!res.ok) {
+            const err = new Error(`HTTP ${res.status} (${res.statusText || 'Fehler'})`);
+            err.status = res.status;
+            throw err;
+          }
+          return await res.json();
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            const te = new Error('Timeout nach 15 Sekunden');
+            te.code = 'TIMEOUT';
+            te.name = 'AbortError';
+            throw te;
+          }
+          throw err;
+        } finally {
+          clearTimeout(timer);
+        }
+      }
+
+      async function verifyAndResolveAthlete(rawId, apiKey) {
+        let id = normalizeAthleteId(rawId);
+        try {
+          const prof = await intervalsFetch(`/api/v1/athlete/${encodeURIComponent(id)}`, apiKey);
+          return { id: prof.id || id, profile: prof };
+        } catch (err) {
+          if ((err.status === 403 || err.status === 404) && id !== '0') {
+            addDiag('warn', `Athlete-ID "${id}" abgelehnt (HTTP ${err.status})`, 'Automatischer Fallback auf Athlete-ID "0"…');
+            const prof = await intervalsFetch('/api/v1/athlete/0', apiKey);
+            return { id: prof.id || '0', profile: prof };
+          }
+          throw err;
+        }
+      }
+
+      function renderSync() {
+        document.getElementById('sync-athlete-id').value = state.creds.athleteId || '';
+        document.getElementById('sync-api-key').value = state.creds.apiKey || '';
+        document.getElementById('sync-proxy-url').value = state.creds.proxyUrl || '';
+        document.getElementById('sync-lthr').value = state.lthr || 183;
+        document.getElementById('sync-status-text').textContent = state.mode === 'live'
+          ? `Status: Live verbunden${state.athleteName ? ` (${state.athleteName})` : ''} · Letzter Sync: ${state.lastSyncIso ? new Date(state.lastSyncIso).toLocaleString('de-AT') : '–'}`
+          : 'Status: Demo-Modus aktiv';
+        renderDiagnose();
+      }
+
+      async function testIntervalsConnection() {
+        const apiKey = (state.creds.apiKey || '').trim();
+        diagEntries = [];
+        if (!apiKey) {
+          addDiag('err', 'API-Key fehlt', 'Bitte deinen API-Key aus Intervals.icu → Einstellungen → Entwicklereinstellungen eingeben.');
+          toast('Bitte API-Key eingeben.');
+          return;
+        }
+        addDiag('info', '1. Profil & Auth-Test gestartet', `Basis: ${getApiBaseUrl()}`);
+        try {
+          const { id, profile } = await verifyAndResolveAthlete(state.creds.athleteId, apiKey);
+          state.creds.athleteId = id;
+          state.athleteName = profile.name || '';
+          const runSport = Array.isArray(profile.sportSettings)
+            ? profile.sportSettings.find(s => Array.isArray(s.types) && s.types.includes('Run'))
+            : null;
+          if (runSport && isFinite(Number(runSport.lthr)) && Number(runSport.lthr) >= 120) {
+            state.lthr = Math.round(Number(runSport.lthr));
+          }
+          saveState();
+          renderSync();
+          addDiag('ok', `Verbindung erfolgreich (${profile.name || id})`, `Verifizierte ID: ${id} · LTHR: ${state.lthr} bpm`);
+          toast(`Verbunden mit ${profile.name || id}!`);
+        } catch (err) {
+          const msg = explainSyncError(err);
+          addDiag('err', 'Verbindungstest fehlgeschlagen', msg);
+          toast('Verbindungstest fehlgeschlagen – siehe Diagnose.');
+        }
       }
 
       async function syncWithIntervals() {
-        const athleteId = (state.creds.athleteId || '').trim();
         const apiKey = (state.creds.apiKey || '').trim();
-        if (!athleteId || !apiKey) {
+        if (!apiKey) {
           switchTab('sync');
-          document.getElementById('sync-athlete-id').focus();
-          toast('Bitte Athlete-ID & API-Key eingeben.');
+          document.getElementById('sync-api-key').focus();
+          toast('Bitte API-Key eingeben (Athlete-ID kann leer oder 0 bleiben).');
           return;
         }
 
@@ -2895,76 +3106,121 @@
         if (svg) svg.classList.add('spinning');
         if (title) title.textContent = 'Synchronisiere…';
 
+        diagEntries = [];
+        addDiag('info', '1. Profil & Authentifizierung', `Prüfe Zugang über ${getApiBaseUrl()}…`);
+
         try {
-          const oldest = addDays(toLocalYMD(new Date()), -90);
-          const newest = toLocalYMD(new Date());
-          const base = `https://intervals.icu/api/v1/athlete/${encodeURIComponent(athleteId)}`;
-          const hdr = { headers: authHeaders(apiKey) };
+          const { id, profile } = await verifyAndResolveAthlete(state.creds.athleteId, apiKey);
+          state.creds.athleteId = id;
+          state.athleteName = profile.name || '';
+          const runSport = Array.isArray(profile.sportSettings)
+            ? profile.sportSettings.find(s => Array.isArray(s.types) && s.types.includes('Run'))
+            : null;
+          if (runSport && isFinite(Number(runSport.lthr)) && Number(runSport.lthr) >= 120) {
+            state.lthr = Math.round(Number(runSport.lthr));
+          }
+          addDiag('ok', `1. Profil verifiziert (${profile.name || id})`, `ID: ${id} · LTHR: ${state.lthr} bpm`);
 
-          const [wRes, aRes] = await Promise.all([
-            fetch(`${base}/wellness?oldest=${oldest}&newest=${newest}`, hdr),
-            fetch(`${base}/activities?oldest=${oldest}&newest=${newest}`, hdr)
-          ]);
-          if (!wRes.ok || !aRes.ok) throw new Error(`HTTP ${wRes.status}/${aRes.status}`);
+          // Local date range: 120 days ago to tomorrow (+1 day) so timezone offsets never drop today
+          const today = toLocalYMD(new Date());
+          const oldest = addDays(today, -120);
+          const newest = addDays(today, 1);
 
-          const rawWell = await wRes.json();
-          const rawActs = await aRes.json();
-
+          addDiag('info', '2. Wellness-Daten laden', `${oldest} bis ${newest}`);
+          const rawWell = await intervalsFetch(`/api/v1/athlete/${encodeURIComponent(id)}/wellness?oldest=${oldest}&newest=${newest}`, apiKey);
           const mappedWell = (Array.isArray(rawWell) ? rawWell : [])
             .filter(w => w && w.id)
-            .map(w => ({
-              id: w.id,
-              ctl: +(w.ctl || 0).toFixed(1),
-              atl: +(w.atl || 0).toFixed(1),
-              tsb: +((w.ctl || 0) - (w.atl || 0)).toFixed(1),
-              hrv: w.hrv ? Math.round(w.hrv) : null,
-              restingHR: w.restingHR ? Math.round(w.restingHR) : null,
-              sleepSecs: w.sleepSecs || 0,
-              sleepScore: w.sleepScore ?? null,
-              sleepQuality: w.sleepQuality ?? null,
-              deepSleepSecs: w.deepSleepSecs ?? w.sleepDeepSecs ?? null,
-              remSleepSecs: w.remSleepSecs ?? w.sleepRemSecs ?? null,
-              lightSleepSecs: w.lightSleepSecs ?? w.sleepLightSecs ?? null,
-              awakeSecs: w.awakeSecs ?? w.sleepAwakeSecs ?? null,
-              avgSleepingHR: w.avgSleepingHR ?? null,
-              sleepSource: 'live'
-            }));
-
-          const mappedActs = (Array.isArray(rawActs) ? rawActs : [])
-            .filter(a => a && a.id && a.start_date_local)
-            .map(a => {
-              const distKm = +((a.distance || 0) / 1000).toFixed(2);
-              const movSec = Math.round(a.moving_time || a.elapsed_time || 0);
+            .map(w => {
+              const ctl = isFinite(Number(w.ctl)) ? +Number(w.ctl).toFixed(1) : 0;
+              const atl = isFinite(Number(w.atl)) ? +Number(w.atl).toFixed(1) : 0;
+              const hrvRaw = w.hrv ?? w.hrvSDNN ?? null;
               return {
-                id: String(a.id),
-                date: String(a.start_date_local).slice(0, 10),
-                name: a.name || a.type || 'Aktivität',
-                type: a.type || 'Run',
-                distanceKm: distKm,
-                movingTimeSec: movSec,
-                paceSecKm: distKm > 0.1 ? Math.round(movSec / distKm) : 0,
-                avgHR: a.average_heartrate ? Math.round(a.average_heartrate) : null,
-                maxHR: a.max_heartrate ? Math.round(a.max_heartrate) : null,
-                avgWatts: a.icu_average_watts ? Math.round(a.icu_average_watts) : null,
-                avgCadence: a.average_cadence ? Math.round(a.average_cadence) : null,
-                elevationGain: a.total_elevation_gain ? Math.round(a.total_elevation_gain) : 0,
-                load: Math.round(a.icu_training_load || 0),
-                source: 'live'
+                id: String(w.id).slice(0, 10),
+                ctl,
+                atl,
+                tsb: isFinite(Number(w.tsb)) ? +Number(w.tsb).toFixed(1) : +(ctl - atl).toFixed(1),
+                hrv: isFinite(Number(hrvRaw)) && Number(hrvRaw) > 0 ? Math.round(Number(hrvRaw)) : null,
+                restingHR: isFinite(Number(w.restingHR)) && Number(w.restingHR) > 0 ? Math.round(Number(w.restingHR)) : null,
+                sleepSecs: isFinite(Number(w.sleepSecs)) ? Number(w.sleepSecs) : 0,
+                sleepScore: isFinite(Number(w.sleepScore)) ? Number(w.sleepScore) : null,
+                sleepQuality: isFinite(Number(w.sleepQuality)) ? Number(w.sleepQuality) : null,
+                deepSleepSecs: w.deepSleepSecs ?? w.sleepDeepSecs ?? null,
+                remSleepSecs: w.remSleepSecs ?? w.sleepRemSecs ?? null,
+                lightSleepSecs: w.lightSleepSecs ?? w.sleepLightSecs ?? null,
+                awakeSecs: w.awakeSecs ?? w.sleepAwakeSecs ?? null,
+                avgSleepingHR: w.avgSleepingHR ?? null,
+                sleepSource: 'live'
               };
             })
-            .sort((a, b) => b.date.localeCompare(a.date));
+            .sort((a, b) => a.id.localeCompare(b.id));
+          addDiag('ok', `2. Wellness geladen (${mappedWell.length} Tage)`, mappedWell.length ? `Letzter Eintrag: ${mappedWell[mappedWell.length - 1].id}` : 'Keine Wellness-Einträge im Zeitraum');
+
+          addDiag('info', '3. Aktivitäten laden', `${oldest} bis ${newest}`);
+          const rawActs = await intervalsFetch(`/api/v1/athlete/${encodeURIComponent(id)}/activities?oldest=${oldest}&newest=${newest}`, apiKey);
+          let skippedStrava = 0;
+          const mappedActs = [];
+          (Array.isArray(rawActs) ? rawActs : []).forEach(a => {
+            if (!a || !a.id) return;
+            // Safely skip Strava-restricted stub activities with null name/distance/moving_time
+            if (a.source === 'STRAVA' && a.name == null && a.distance == null && a.moving_time == null) {
+              skippedStrava++;
+              return;
+            }
+            const dateStr = String(a.start_date_local || a.start_date || '').slice(0, 10);
+            if (!dateStr) return;
+            const distKm = isFinite(Number(a.distance)) ? +(Number(a.distance) / 1000).toFixed(2) : 0;
+            const movSec = Math.round(Number(a.moving_time || a.elapsed_time || 0));
+            const avgSpeed = Number(a.average_speed || 0);
+            const paceSecKm = avgSpeed > 0.3
+              ? Math.round(1000 / avgSpeed)
+              : (distKm > 0.1 && movSec > 0 ? Math.round(movSec / distKm) : 0);
+            const rawCad = isFinite(Number(a.average_cadence)) && Number(a.average_cadence) > 0 ? Number(a.average_cadence) : null;
+            const normCad = rawCad ? Math.round(rawCad < 120 && (a.type === 'Run' || a.type === 'VirtualRun') ? rawCad * 2 : rawCad) : null;
+
+            mappedActs.push({
+              id: String(a.id),
+              date: dateStr,
+              name: a.name || a.type || 'Aktivität',
+              type: a.type || 'Run',
+              distanceKm: distKm,
+              movingTimeSec: movSec,
+              paceSecKm,
+              avgHR: isFinite(Number(a.average_heartrate)) && Number(a.average_heartrate) > 0 ? Math.round(Number(a.average_heartrate)) : null,
+              maxHR: isFinite(Number(a.max_heartrate)) && Number(a.max_heartrate) > 0 ? Math.round(Number(a.max_heartrate)) : null,
+              avgWatts: isFinite(Number(a.icu_average_watts ?? a.average_watts)) ? Math.round(Number(a.icu_average_watts ?? a.average_watts)) : null,
+              avgCadence: normCad,
+              elevationGain: isFinite(Number(a.total_elevation_gain)) ? Math.round(Number(a.total_elevation_gain)) : 0,
+              load: Math.round(Number(a.icu_training_load || 0)),
+              icuHrZoneTimes: Array.isArray(a.icu_hr_zone_times) ? a.icu_hr_zone_times : null,
+              icuHrZones: Array.isArray(a.icu_hr_zones) ? a.icu_hr_zones : null,
+              lthr: isFinite(Number(a.lthr)) ? Math.round(Number(a.lthr)) : null,
+              source: 'live',
+              apiSource: a.source || ''
+            });
+          });
+          mappedActs.sort((a, b) => b.date.localeCompare(a.date));
+          addDiag(
+            skippedStrava > 0 ? 'warn' : 'ok',
+            `3. Aktivitäten geladen (${mappedActs.length})`,
+            skippedStrava > 0 ? `${skippedStrava} Strava-geschützte Platzhalter sicher übersprungen.` : 'Alle Aktivitäten erfolgreich übernommen.'
+          );
 
           if (mappedWell.length) state.wellness = mappedWell;
           state.activities = mappedActs;
           state.mode = 'live';
           state.lastSyncIso = new Date().toISOString();
+          state.streamCache = {};
           matchActivitiesToPlan();
           if (state.autoAdapt) recalculateAdaptivePlan(false);
+          addDiag('ok', '4. Plan-Abgleich abgeschlossen', 'Erkannte Trainings im 16-Wochen-Plan abgehakt & 2-Wochen-Horizont aktualisiert.');
           saveState();
           renderAll();
           toast(`Sync erfolgreich (${mappedActs.length} Aktivitäten).`);
         } catch (err) {
-          toast(`Sync fehlgeschlagen: ${err.message || 'Netzwerk/CORS'}`);
+          const msg = explainSyncError(err);
+          addDiag('err', 'Synchronisierung fehlgeschlagen', msg);
+          switchTab('sync');
+          toast('Sync fehlgeschlagen – siehe Diagnose-Protokoll.');
         } finally {
           if (svg) svg.classList.remove('spinning');
           if (title) title.textContent = 'Jetzt synchronisieren';
@@ -3043,32 +3299,59 @@
         if (state.streamCache && state.streamCache[act.id]) return state.streamCache[act.id];
         if (act.source === 'live' && state.creds.apiKey) {
           try {
-            const res = await fetch(`https://intervals.icu/api/v1/activity/${encodeURIComponent(act.id)}/streams.json?types=time,velocity_smooth,watts,heartrate,cadence,altitude`, {
-              headers: authHeaders(state.creds.apiKey)
-            });
-            if (res.ok) {
-              const raw = await res.json();
-              const byType = {};
-              (Array.isArray(raw) ? raw : []).forEach(s => { if (s && s.type && Array.isArray(s.data)) byType[s.type] = s.data; });
-              if (byType.time && byType.time.length > 10) {
-                const step = Math.max(1, Math.floor(byType.time.length / 120));
-                const pick = arr => arr ? arr.filter((_, i) => i % step === 0) : [];
-                const time = pick(byType.time);
-                const vel = pick(byType.velocity_smooth);
-                const pace = vel.length ? vel.map(v => v > 0.5 ? Math.round(1000 / v) : 600) : time.map(() => act.paceSecKm || 340);
-                const watts = byType.watts ? pick(byType.watts) : time.map(() => act.avgWatts || 0);
-                const hr = byType.heartrate ? pick(byType.heartrate) : time.map(() => act.avgHR || 150);
-                const cad = byType.cadence ? pick(byType.cadence) : time.map(() => act.avgCadence || 84);
-                const alt = byType.altitude ? pick(byType.altitude) : time.map(() => 300);
-                const demoFallback = generateDemoStreams(act);
-                const built = { isLive: true, time, pace, watts, hr, cad, alt, splits: demoFallback.splits };
-                state.streamCache[act.id] = built;
-                return built;
-              }
+            const [rawStreams, rawIntervals] = await Promise.all([
+              intervalsFetch(`/api/v1/activity/${encodeURIComponent(act.id)}/streams.json?types=time,distance,velocity_smooth,heartrate,watts,cadence,altitude`, state.creds.apiKey).catch(() => null),
+              intervalsFetch(`/api/v1/activity/${encodeURIComponent(act.id)}/intervals`, state.creds.apiKey).catch(() => null)
+            ]);
+
+            // Parse BOTH stream formats defensively: array of { type, data } AND keyed object { time: [...] }
+            const byType = {};
+            if (Array.isArray(rawStreams)) {
+              rawStreams.forEach(s => { if (s && s.type && Array.isArray(s.data)) byType[s.type] = s.data; });
+            } else if (rawStreams && typeof rawStreams === 'object') {
+              Object.keys(rawStreams).forEach(k => { if (Array.isArray(rawStreams[k])) byType[k] = rawStreams[k]; });
+            }
+
+            if (byType.time && byType.time.length > 10) {
+              const step = Math.max(1, Math.floor(byType.time.length / 120));
+              const pick = arr => arr ? arr.filter((_, i) => i % step === 0) : [];
+              const time = pick(byType.time);
+              const vel = pick(byType.velocity_smooth);
+              const pace = vel.length ? vel.map(v => v > 0.5 ? Math.round(1000 / v) : 600) : time.map(() => act.paceSecKm || 340);
+              const watts = byType.watts ? pick(byType.watts) : time.map(() => act.avgWatts || 0);
+              const hr = byType.heartrate ? pick(byType.heartrate) : time.map(() => act.avgHR || 150);
+              const cad = byType.cadence ? pick(byType.cadence).map(c => (c > 0 && c < 120 ? Math.round(c * 2) : Math.round(c))) : time.map(() => act.avgCadence || 168);
+              const alt = byType.altitude ? pick(byType.altitude) : time.map(() => 300);
+
+              // Parse BOTH interval formats defensively: { icu_intervals: [...] } AND [...]
+              const ivArr = Array.isArray(rawIntervals)
+                ? rawIntervals
+                : (rawIntervals && Array.isArray(rawIntervals.icu_intervals) ? rawIntervals.icu_intervals : []);
+              let splits = ivArr.filter(iv => iv && (iv.moving_time || iv.elapsed_time) > 10).map((iv, idx) => {
+                const distKm = iv.distance ? +(iv.distance / 1000).toFixed(2) : 1.0;
+                const durSec = Math.round(iv.moving_time || iv.elapsed_time || 0);
+                const paceSec = iv.average_speed > 0.3 ? Math.round(1000 / iv.average_speed) : (distKm > 0.05 ? Math.round(durSec / distKm) : act.paceSecKm || 340);
+                return {
+                  idx: idx + 1,
+                  distKm,
+                  durSec,
+                  paceSec,
+                  avgHR: Math.round(iv.average_heartrate || act.avgHR || 150),
+                  avgWatts: Math.round(iv.average_watts || act.avgWatts || 0)
+                };
+              });
+              if (!splits.length) splits = generateDemoStreams(act).splits;
+
+              const built = { isLive: true, sourceNote: 'Intervals Live-Streams', time, pace, watts, hr, cad, alt, splits };
+              state.streamCache[act.id] = built;
+              return built;
             }
           } catch (_) {}
         }
         const demo = generateDemoStreams(act);
+        demo.sourceNote = act.source === 'live'
+          ? (act.icuHrZoneTimes ? 'Intervals Zonen · Verlauf geschätzt' : 'Streams nicht verfügbar (geschätzt)')
+          : 'Demo / Geschätzt';
         state.streamCache[act.id] = demo;
         return demo;
       }
@@ -3094,7 +3377,7 @@
 
         const streams = await loadStreamsForActivity(act);
         const srcBadge = document.getElementById('mrun-source-badge');
-        srcBadge.textContent = streams.isLive ? 'Intervals Live-Streams' : 'Demo / Geschätzt';
+        srcBadge.textContent = streams.sourceNote || (streams.isLive ? 'Intervals Live-Streams' : 'Demo / Geschätzt');
         srcBadge.className = `pill ${streams.isLive ? 'pill-green' : 'pill-blue'}`;
 
         // 2x4 KPIs
@@ -3518,11 +3801,23 @@
         });
 
         // Sync Tab Controls
-        document.getElementById('btn-sync-now').addEventListener('click', () => {
+        document.getElementById('btn-toggle-apikey').addEventListener('click', () => {
+          const inp = document.getElementById('sync-api-key');
+          inp.type = inp.type === 'password' ? 'text' : 'password';
+        });
+        const persistSyncInputs = () => {
           state.creds.athleteId = document.getElementById('sync-athlete-id').value.trim();
           state.creds.apiKey = document.getElementById('sync-api-key').value.trim();
+          state.creds.proxyUrl = document.getElementById('sync-proxy-url').value.trim();
           state.lthr = clamp(Number(document.getElementById('sync-lthr').value) || 183, 120, 220);
           saveState();
+        };
+        document.getElementById('btn-test-conn').addEventListener('click', () => {
+          persistSyncInputs();
+          testIntervalsConnection();
+        });
+        document.getElementById('btn-sync-now').addEventListener('click', () => {
+          persistSyncInputs();
           syncWithIntervals();
         });
         document.getElementById('sync-lthr').addEventListener('change', e => {
@@ -3543,8 +3838,10 @@
           toast('Demo-Daten geladen.');
         });
         document.getElementById('btn-clear-creds').addEventListener('click', () => {
-          state.creds = { athleteId: '', apiKey: '' };
+          state.creds = { athleteId: '', apiKey: '', proxyUrl: '' };
+          state.athleteName = '';
           state.mode = 'demo';
+          diagEntries = [];
           saveState();
           renderAll();
           toast('Zugangsdaten gelöscht.');
