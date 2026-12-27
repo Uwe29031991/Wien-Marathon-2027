@@ -581,6 +581,65 @@
     .analysis-good { background: rgba(34, 197, 94, 0.1); border: 1px solid rgba(34, 197, 94, 0.3); color: #DCFCE7; }
     .analysis-bad  { background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #FEF3C7; }
 
+    /* Dynamic Today Training Advice (Empfohlen / Vermeiden) */
+    .advice-signals {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px 10px;
+      border-radius: 11px;
+      background: #0D1016;
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .advice-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 520px) {
+      .advice-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    .advice-box {
+      border-radius: 13px;
+      padding: 11px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    .advice-box ul {
+      margin: 0;
+      padding-left: 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .advice-do {
+      background: rgba(34, 197, 94, 0.09);
+      border: 1px solid rgba(34, 197, 94, 0.34);
+      color: #DCFCE7;
+    }
+
+    .advice-do .advice-head { color: #86EFAC; font-weight: 700; font-size: 12.5px; }
+
+    .advice-dont {
+      background: rgba(239, 68, 68, 0.09);
+      border: 1px solid rgba(239, 68, 68, 0.34);
+      color: #FEE2E2;
+    }
+
+    .advice-dont .advice-head { color: #FCA5A5; font-weight: 700; font-size: 12.5px; }
+
     /* Splits & Zones */
     .split-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 4px; -webkit-overflow-scrolling: touch; }
     .split-card { flex: 0 0 88px; background: #0D1016; border: 1px solid var(--border); border-radius: 11px; padding: 7px 6px; text-align: center; display: flex; flex-direction: column; gap: 2px; font-size: 11px; }
@@ -1408,6 +1467,7 @@
       let pmcSeries = { ctl: true, atl: true, tsb: true, load: true };
       let pmcSelectedIdx = null;
       let openWeekIdx = 0;
+      let todayAdviceView = 'auto'; // 'auto' | 'pre' | 'post'
 
       function buildDemoData() {
         const today = getTodayISO();
@@ -2097,6 +2157,175 @@
         updateHeroSyncUI();
       }
 
+      /* --- DYNAMIC TODAY TRAINING ADVICE ENGINE --- */
+      function buildTodayTrainingAdvice(todayDay, todayRun, viewMode) {
+        const w = getLatestWellness();
+        const sleep = getLatestSleepRecord();
+        const tr = computeAdaptiveTriggers();
+        const lthr = clamp(Number(state.settings.lthr) || 183, 120, 220);
+        const mPace = (Number(state.goalSec) || 14340) / 42.195;
+        const focus = state.adaptFocus || 'normal';
+        const focusMap = { normal: 'Normal', busy: 'Wenig Zeit', recovery: 'Erholung' };
+
+        // HRV baseline (14-day mean)
+        const hrvRecent = (state.wellness || []).slice(-14).map(x => Number(x.hrv)).filter(v => isFinite(v) && v > 0);
+        const hrvBase = hrvRecent.length ? Math.round(hrvRecent.reduce((a, b) => a + b, 0) / hrvRecent.length) : 58;
+        const hrvCur = Number(w.hrv) || hrvBase;
+        const hrvDiff = hrvCur - hrvBase;
+        const hrvText = hrvDiff <= -7 ? `HRV ${hrvDiff} ms` : (hrvDiff >= 5 ? `HRV +${hrvDiff} ms` : 'HRV stabil');
+
+        // Exact live paces & HR boundaries
+        const ga1Pace = `${fmtPace(mPace + 25)}–${fmtPace(mPace + 40)} /km`;
+        const longPace = `${fmtPace(mPace + 20)}–${fmtPace(mPace + 38)} /km`;
+        const tempoPace = `${fmtPace(mPace - 25)}–${fmtPace(mPace - 15)} /km`;
+        const racePace = `${fmtPace(mPace)} /km`;
+        const z1Max = Math.round(lthr * 0.84);
+        const z2Max = Math.round(lthr * 0.89);
+        const z3Max = Math.round(lthr * 0.94);
+        const z4Max = Math.round(lthr * 0.99);
+
+        const isCritical = tr.tsb < -15 || tr.sleepRating < 6.5 || hrvDiff <= -8 || focus === 'recovery';
+        const isModerate = !isCritical && (tr.tsb < -8 || tr.sleepRating < 7.3 || tr.volPct > 118 || focus === 'busy');
+
+        const signalLine = `TSB ${tr.tsb >= 0 ? '+' : ''}${tr.tsb.toFixed(1)} · Schlaf ${fmtScoreDE(tr.sleepRating)}/10 · ${hrvText} · Fokus: ${focusMap[focus] || 'Normal'}`;
+        const effectiveView = todayRun ? (viewMode === 'pre' ? 'pre' : 'post') : 'pre';
+
+        // Target pace & HR summary for header pills
+        let targetPaceStr = ga1Pace;
+        let targetHrStr = `< ${z2Max} bpm (Z1–Z2)`;
+        if (todayDay.type === 'quality') { targetPaceStr = tempoPace; targetHrStr = `${z2Max + 1}–${z4Max} bpm (Z3–Z4)`; }
+        else if (todayDay.type === 'long') { targetPaceStr = longPace; targetHrStr = `< ${z2Max} bpm (Z2)`; }
+        else if (todayDay.type === 'race') { targetPaceStr = racePace; targetHrStr = `${z2Max + 1}–${z3Max} bpm (Z3)`; }
+        else if (todayDay.type === 'strength' || todayDay.type === 'rest') { targetPaceStr = 'Kein Laufziel'; targetHrStr = `< ${z1Max} bpm (Z1)`; }
+
+        // Post-Run Regeneration Mode if a run was already logged today
+        if (effectiveView === 'post' && todayRun) {
+          return {
+            effectiveView: 'post',
+            statusLabel: 'Regeneration',
+            statusCls: 'pill-green',
+            banner: `Heute absolviert (${todayRun.distanceKm.toFixed(1)} km · ${fmtDur(todayRun.movingTimeSec)}) – Regeneration & Rest des Tages`,
+            signalLine,
+            targetPaceStr,
+            targetHrStr,
+            recommended: [
+              'Kohlenhydrate + Protein (ca. 3:1) innerhalb von 45 Min nach dem Lauf zuführen.',
+              'Flüssigkeit & Elektrolyte gezielt ausgleichen, besonders bei > 45 Min Belastung.',
+              '10–15 Min sanfte Mobilität, leichtes Dehnen oder lockerer Spaziergang zur Durchblutung.',
+              `Frühe Schlafenszeit anpeilen (> 7,5 h), um TSB (${tr.tsb >= 0 ? '+' : ''}${tr.tsb.toFixed(1)}) für die nächste Einheit zu stabilisieren.`
+            ],
+            avoid: [
+              'Keine zweite intensive Trainingseinheit oder spontane Zusatzkilometer heute.',
+              'Kein stundenlanges starres Sitzen direkt nach dem Lauf ohne kurze Bewegungspausen.',
+              'Kein Alkohol und kein Koffein am späten Nachmittag/Abend – stört Tiefschlaf & HRV.'
+            ]
+          };
+        }
+
+        // Pre-Run / Planned Workout Mode
+        let statusLabel = 'Grünes Licht';
+        let statusCls = 'pill-green';
+        if (todayDay.type === 'rest') { statusLabel = 'Regeneration'; statusCls = 'pill-blue'; }
+        else if (isCritical) { statusLabel = 'Schonung empfohlen'; statusCls = 'pill-red'; }
+        else if (isModerate) { statusLabel = 'Moderat steuern'; statusCls = 'pill-amber'; }
+
+        let recommended = [];
+        let avoid = [];
+
+        if (todayDay.type === 'easy') {
+          recommended = [
+            `Strikte GA1-Pace (${ga1Pace}) einhalten und Puls unter ${z2Max} bpm (Z1–Z2) halten.`,
+            'Ruhige Nasenatmung oder lockeres Gesprächstempo über die gesamte Distanz.',
+            'Entspannte, ökonomische Schrittfrequenz von ca. 174–180 spm anvisieren.'
+          ];
+          avoid = [
+            `Abdriften in die Grauzone (Z3, > ${z2Max} bpm) – raubt Erholung ohne Zusatzreiz.`,
+            'Nachjagen von Strava-Segmenten oder unnötige Endbeschleunigungen.',
+            'Verkürzte Erholung vor dem nächsten geplanten Qualitätstag.'
+          ];
+        } else if (todayDay.type === 'quality') {
+          recommended = [
+            `10–15 Min lockeres Einlaufen (${ga1Pace}) + 3–4 lockere Steigerungen vor dem Hauptteil.`,
+            `Kontrollierter Einstieg ins erste Segment im Zielkorridor (${tempoPace}, max. ${z4Max} bpm).`,
+            '10 Min ruhiges Auslaufen im Z1-Bereich (< ' + z1Max + ' bpm) zum Laktatabbau.'
+          ];
+          avoid = [
+            'Zu schneller Start im ersten Intervall/Abschnitt (> 10 s/km schneller als Zielpace).',
+            'Abbrechen oder zu schnelles Laufen der Trabpausen zwischen den Belastungen.',
+            'Harte Tempo-Einheit bei deutlicher Vorermüdung (TSB < -15 oder Schlaf < 6,5/10) durchdrücken.'
+          ];
+        } else if (todayDay.type === 'long') {
+          recommended = [
+            `Ruhiger Beginn: Erste 3–5 km bewusst 10–15 s/km langsamer als Long-Run-Pace (${longPace}).`,
+            'Verpflegung ab 45 Min trainieren: 45–60 g Kohlenhydrate/Std & regelmäßig trinken.',
+            `Gleichmäßige aerobe Belastung stabil unter ${z2Max} bpm (Z2) halten.`
+          ];
+          avoid = [
+            'Zu frühes Anziehen des Tempos („Ego-Pace“) in der ersten Hälfte.',
+            'Nüchtern oder ohne ausreichende Flüssigkeit/Elektrolyte auf die lange Distanz gehen.',
+            'Ungetestete Gels, Getränke oder brandneue Laufschuhe ohne Test einsetzen.'
+          ];
+        } else if (todayDay.type === 'strength') {
+          recommended = [
+            '25–35 Min Fokus auf Rumpf, Hüftstabilität und einbeinige Übungen (Split Squats, Wadenheben).',
+            'Saubere, kontrollierte Technik vor hohem Gewicht – 2–3 Wiederholungen Reserve lassen.',
+            'Ausreichend Regenerationsabstand zum nächsten harten Lauf oder Long Run einplanen.'
+          ];
+          avoid = [
+            'Training bis zum kompletten Muskelversagen vor einem Long Run oder Tempolauf.',
+            'Ruckartige Ausführungen oder Maximalkraft ohne 5–8 Min Mobilisation vorab.',
+            'Auslassen der Waden- und Fußgelenksstabilisation für den Marathon.'
+          ];
+        } else if (todayDay.type === 'race') {
+          recommended = [
+            `Konservative erste Hälfte strikt im Marathon-Zieltempo (${racePace}) – Reserven bis km 30 sparen.`,
+            'Jede Verpflegungsstation nutzen (Gel alle 30–35 Min + Wasser/Iso).',
+            `Puls bis Halbmarathon kontrolliert im Z3-Korridor (< ${z3Max} bpm) halten.`
+          ];
+          avoid = [
+            'Mitreißen lassen am Start (erste 5 km nicht schneller als Zielpace laufen).',
+            'Verpflegung in der ersten Stunde auslassen oder neue Gels testen.',
+            'Zu frühe Zwischensprints vor der Prater Hauptallee (km 32+).'
+          ];
+        } else {
+          // Rest day
+          recommended = [
+            'Aktive Erholung: 15–30 Min locker Spazieren, sanfte Mobilität oder Faszienpflege.',
+            'Fokus auf Schlaf (> 7,5 h), Hydration und Auffüllen der Kohlenhydratspeicher.',
+            'Mentale Erholung – der Körper passt sich in der Pause an die Trainingsreize an.'
+          ];
+          avoid = [
+            '„Versteckte“ Zusatzkilometer („Junk Miles“) aus schlechtem Gewissen.',
+            'Intensives Alternativtraining (hartes Radfahren, HIIT oder schweres Beintraining).',
+            'Langes Aufbleiben oder unnötigen Alltagsstress am Ruhetag.'
+          ];
+        }
+
+        // Prominent fatigue override for critical fatigue on active days
+        if (isCritical && todayDay.type !== 'rest' && todayDay.type !== 'race') {
+          recommended.unshift(
+            todayDay.type === 'quality'
+              ? `Anpassung wegen Ermüdung: Qualität heute in lockeren GA1-Lauf (${ga1Pace}, < ${z2Max} bpm) umwandeln oder Umfang um 25–35 % kürzen.`
+              : `Anpassung wegen Ermüdung: Umfang um 20–30 % reduzieren und strikt im Z1–Z2-Bereich (< ${z2Max} bpm) bleiben.`
+          );
+          avoid.unshift(`Keine Z4/Z5-Pulsspitzen (> ${z3Max} bpm) und keine Tempo-Steigerung erzwingen.`);
+        } else if (isModerate && (todayDay.type === 'quality' || todayDay.type === 'long')) {
+          recommended.push(`Wegen moderater Vorbelastung (14T-Volumen ${tr.volPct}%) am unteren Ende des Tempokorridors starten.`);
+        }
+
+        return {
+          effectiveView: 'pre',
+          statusLabel,
+          statusCls,
+          banner: null,
+          signalLine,
+          targetPaceStr,
+          targetHrStr,
+          recommended: recommended.slice(0, 4),
+          avoid: avoid.slice(0, 4)
+        };
+      }
+
       function renderHeute() {
         const today = getTodayISO();
         document.getElementById('today-date-label').textContent = `${formatDateDMY(today)} (${getTZShortName()})`;
@@ -2127,15 +2356,50 @@
           todayDay = { type: t, km: t === 'long' ? 14 : (t === 'easy' ? 7 : (t === 'quality' ? 9 : 0)) };
         }
         const dtInfo = DAY_TYPES[todayDay.type] || DAY_TYPES.easy;
+        const todayRun = findRunForDate(today);
+        const advice = buildTodayTrainingAdvice(todayDay, todayRun, todayAdviceView);
+
         document.getElementById('today-reco-card').innerHTML = `
           <div class="flex-between">
             <div>
               <div class="kpi-label">Heutiges Training</div>
               <div class="card-title" style="margin-top:3px;">${dtInfo.emoji} ${escapeHtml(dtInfo.label)}${todayDay.km ? ` · ${todayDay.km} km` : ''}</div>
-              <div class="card-sub">${state.flexDays ? 'Modus: Ohne fixe Tage (flexibel)' : `Wochentag: ${DOW_LABELS[getDowIndex(today)]}`}</div>
+              <div class="card-sub num">${state.flexDays ? 'Modus: Ohne fixe Tage (flexibel)' : `Wochentag: ${DOW_LABELS[getDowIndex(today)]}`} · Ziel: ${escapeHtml(advice.targetPaceStr)} · ${escapeHtml(advice.targetHrStr)}</div>
             </div>
             <span class="day-pill ${dtInfo.cls}">${dtInfo.emoji} ${dtInfo.label}</span>
+          </div>
+
+          ${todayRun ? `
+            <div class="flex-between" style="flex-wrap:wrap; gap:6px;">
+              <span class="pill pill-green">${escapeHtml(advice.banner || `Heute gelaufen: ${todayRun.distanceKm.toFixed(1)} km`)}</span>
+              <div class="seg-group" id="today-advice-toggle">
+                <button type="button" class="seg-btn ${advice.effectiveView === 'pre' ? 'active' : ''}" data-aview="pre">Vor dem Lauf</button>
+                <button type="button" class="seg-btn ${advice.effectiveView === 'post' ? 'active' : ''}" data-aview="post">Nach dem Lauf</button>
+              </div>
+            </div>` : ''}
+
+          <div class="advice-signals num">
+            <span>${escapeHtml(advice.signalLine)}</span>
+            <span class="pill ${advice.statusCls}">${escapeHtml(advice.statusLabel)}</span>
+          </div>
+
+          <div class="advice-grid">
+            <div class="advice-box advice-do">
+              <div class="advice-head">✅ Empfohlen</div>
+              <ul>${advice.recommended.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+            </div>
+            <div class="advice-box advice-dont">
+              <div class="advice-head">🚫 Vermeiden</div>
+              <ul>${advice.avoid.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+            </div>
           </div>`;
+
+        document.querySelectorAll('#today-advice-toggle [data-aview]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            todayAdviceView = btn.getAttribute('data-aview');
+            renderHeute();
+          });
+        });
 
         // 2x2 Garmin Glance Tiles
         const w = getLatestWellness();
@@ -3166,6 +3430,7 @@
             state.adaptStrategy = b.getAttribute('data-strategy');
             recalculateAdaptivePlan(false);
             renderPlan();
+            renderHeute();
           });
         });
 
@@ -3174,12 +3439,14 @@
             state.adaptFocus = b.getAttribute('data-focus');
             recalculateAdaptivePlan(false);
             renderPlan();
+            renderHeute();
           });
         });
 
         document.getElementById('btn-adapt-run').addEventListener('click', () => {
           recalculateAdaptivePlan(true);
           renderPlan();
+          renderHeute();
         });
 
         document.getElementById('btn-adapt-reset').addEventListener('click', () => {
@@ -3189,6 +3456,7 @@
           state.adaptSummary = null;
           saveState();
           renderPlan();
+          renderHeute();
           toast('Plan auf Basisplan zurückgesetzt.');
         });
 
@@ -3225,6 +3493,7 @@
         document.getElementById('sync-lthr').addEventListener('change', e => {
           state.settings.lthr = clamp(Number(e.target.value) || 183, 120, 220);
           saveState();
+          renderHeute();
           toast(`LTHR auf ${state.settings.lthr} bpm gespeichert.`);
         });
 
